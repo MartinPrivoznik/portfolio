@@ -39,9 +39,15 @@ const config: Config = {
         content: "56rem", // timeline, project list
         wide: "62.5rem", // two-column blocks, forms
         page: "75rem", // full-width sections
+        shell: "80rem", // navbar and page header band; HeroUI Navbar maxWidth="xl"
+      },
+      objectPosition: {
+        // Cropped portrait photo: keeps the upper part (the face) and the right side.
+        "upper-right": "right 30%",
       },
       minHeight: {
-        hero: "17.5rem", // hero and subpage header band
+        hero: "17.5rem", // subpage header band
+        "hero-lg": "24rem", // home page header band
         message: "78vh", // 404 and error pages
       },
     },

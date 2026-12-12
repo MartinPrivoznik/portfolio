@@ -29,7 +29,7 @@ export default async function CvPage({ params }: LocaleParams) {
     <>
       <CvPageHeading />
       <PageSection>
-        <div className="flex w-full flex-col gap-6 lg:flex-row lg:gap-0">
+        <div className="flex w-full max-w-page flex-col gap-6 lg:flex-row lg:gap-0">
           <HideOnScroll>
             <CvCurrentPosition lang={lang} />
           </HideOnScroll>
@@ -43,7 +43,7 @@ export default async function CvPage({ params }: LocaleParams) {
           <CvEmploymentHistory lang={lang} />
         </HideOnScroll>
         <Divider />
-        <div className="flex w-full flex-col gap-6 lg:flex-row lg:gap-0">
+        <div className="flex w-full max-w-page flex-col gap-6 lg:flex-row lg:gap-0">
           <HideOnScroll>
             <CvEducation lang={lang} />
           </HideOnScroll>

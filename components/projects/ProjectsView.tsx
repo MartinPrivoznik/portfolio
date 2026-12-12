@@ -3,6 +3,7 @@
 import { Button } from "@heroui/react";
 import { useState } from "react";
 import { useTranslation } from "@/app/i18n/client";
+import projectsHeroImg from "@/public/images/programmingHead-min.webp";
 import { Reveal } from "../animations/Reveal";
 import { SubpageHeader } from "../shared/SubpageHeader";
 import { PageSection } from "../ui/PageSection";
@@ -28,9 +29,7 @@ export const ProjectsView = ({
         subheading={t(
           showUseless ? "uselessProjectsSubheading" : "projectsSubheading",
         )}
-        imgSrc="/images/programmingHead-min.webp"
-        imgWidth={500}
-        imgHeight={300}
+        image={projectsHeroImg}
       />
       <PageSection>
         <Reveal>

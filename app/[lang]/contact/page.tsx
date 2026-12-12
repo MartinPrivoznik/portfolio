@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { SubpageHeader } from "@/components/shared/SubpageHeader";
 import { PageSection } from "@/components/ui/PageSection";
 import { buildPageMetadata } from "@/helpers/metadata";
+import contactHeroImg from "@/public/images/contact-page-hero-min.webp";
 import type { LocaleParams } from "@/types";
 
 export const generateMetadata = async ({ params }: LocaleParams) =>
@@ -21,9 +22,8 @@ export default async function ContactPage({ params }: LocaleParams) {
       <SubpageHeader
         heading={t("contact")}
         subheading={t("contactSubheading")}
-        imgSrc="/images/contact-page-hero-min.webp"
-        imgWidth={430}
-        imgHeight={300}
+        image={contactHeroImg}
+        photoPosition="upper-right"
       />
       <PageSection>
         <ContactForm />

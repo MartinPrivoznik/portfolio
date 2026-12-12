@@ -12,6 +12,7 @@ import {
   Button,
 } from "@heroui/react";
 import { useTranslation } from "@/app/i18n/client";
+import cvHeroImg from "@/public/images/about/1-min.webp";
 
 /** CV header; the "[.pdf]" link next to the title is a rick roll. */
 export const CvPageHeading = () => {
@@ -33,9 +34,7 @@ export const CvPageHeading = () => {
       <SubpageHeader
         heading={t("cv")}
         subheading={subHeadingText}
-        imgSrc="/images/about/1-min.webp"
-        imgWidth={430}
-        imgHeight={300}
+        image={cvHeroImg}
         headingAction={
           showPdfJoke
             ? { label: t("pdfLink"), onPress: toggleRickRoll }

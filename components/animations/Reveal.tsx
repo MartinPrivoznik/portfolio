@@ -19,12 +19,19 @@ type RevealProps = {
   /** Adds a primary-coloured bar that wipes away to uncover the content. Used for headings. */
   slide?: boolean;
   className?: string;
+  /** Play only the first time, e.g. in page headers that the visitor scrolls back to. */
+  once?: boolean;
 };
 
 /** Fades its content up into place each time it scrolls into view. */
-export const Reveal = ({ children, slide = false, className }: RevealProps) => {
+export const Reveal = ({
+  children,
+  slide = false,
+  className,
+  once = false,
+}: RevealProps) => {
   const ref = useRef(null);
-  const isInView = useInView(ref);
+  const isInView = useInView(ref, { once });
   const controls = useAnimation();
 
   useEffect(() => {

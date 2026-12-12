@@ -137,7 +137,6 @@
   "1yr8mo": "1 yr 8 mo",
   "oictRole": "Senior Software Engineer",
   "oictDesc": "At OICT, I develop the new version of the PID Lítačka app, Prague's public transport app, which is used by around 200,000 unique users every day. I built the complete notification module that delivers push notifications and emails, and I work on features across the whole application.",
-  "positionAt": "{{role}} at {{company}}",
   "uselessProjects": "Useless projects",
   "projectsSubheading": "Showcase of some of my work",
   "uselessProjectsSubheading": "Showcase of some of my useless work",

@@ -1,6 +1,6 @@
-import { Link } from "@heroui/react";
 import { getTranslation } from "@/app/i18n";
 import type { Position } from "@/types";
+import { PositionCompany } from "../shared/PositionCompany";
 import { CompanyLogo } from "./CompanyLogo";
 
 type PositionHeaderProps = {
@@ -22,25 +22,13 @@ export const PositionHeader = async ({
   const { t } = await getTranslation(lang);
   const stacked = layout === "stacked";
 
-  const company = (
-    <span className="text-default-600">
-      {`${position.name} · `}
-      <Link
-        href={position.url}
-        isExternal={!position.url.startsWith("/")}
-        className="text-medium"
-      >
-        {position.urlText}
-      </Link>
-    </span>
-  );
+  const company = <PositionCompany position={position} />;
 
   return (
-    <div className={stacked ? "flex items-center gap-4" : "flex items-start gap-4"}>
-      <CompanyLogo
-        src={position.logoUrl}
-        size={stacked ? "lg" : "md"}
-      />
+    <div
+      className={stacked ? "flex items-center gap-4" : "flex items-start gap-4"}
+    >
+      <CompanyLogo src={position.logoUrl} size={stacked ? "lg" : "md"} />
       {stacked ? (
         <div className="flex min-w-0 flex-col">
           <h3 className="type-card-title">{t(position.role)}</h3>

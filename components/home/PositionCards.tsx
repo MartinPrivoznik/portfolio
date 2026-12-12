@@ -9,6 +9,7 @@ import {
 import { getTranslation } from "@/app/i18n";
 import type { Position } from "@/types";
 import { Reveal } from "../animations/Reveal";
+import { PositionCompany } from "../shared/PositionCompany";
 import { SectionHeading } from "../ui/SectionHeading";
 import { SkillChips } from "../ui/SkillChips";
 
@@ -40,14 +41,9 @@ export const PositionCards = async ({
                   src={position.logoUrl}
                   width={40}
                 />
-                <div className="flex flex-col">
-                  <h3 className="type-card-title">
-                    {t("positionAt", {
-                      role: t(position.role),
-                      company: position.name,
-                    })}
-                  </h3>
-                  <p className="type-meta">{position.urlText}</p>
+                <div className="flex min-w-0 flex-col">
+                  <h3 className="type-card-title">{t(position.role)}</h3>
+                  <PositionCompany position={position} />
                 </div>
               </CardHeader>
               <Divider />

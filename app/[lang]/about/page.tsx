@@ -5,6 +5,7 @@ import { SubpageHeader } from "@/components/shared/SubpageHeader";
 import { CtaGroup } from "@/components/ui/CtaGroup";
 import { PageSection } from "@/components/ui/PageSection";
 import { buildPageMetadata } from "@/helpers/metadata";
+import aboutHeroImg from "@/public/images/about-hero-min.webp";
 import type { LocaleParams } from "@/types";
 
 export const generateMetadata = async ({ params }: LocaleParams) =>
@@ -23,9 +24,7 @@ export default async function AboutPage({ params }: LocaleParams) {
       <SubpageHeader
         heading={t("aboutMe")}
         subheading={t("aboutMeSubheading")}
-        imgSrc="/images/about-hero-min.webp"
-        imgWidth={420}
-        imgHeight={400}
+        image={aboutHeroImg}
         cutout
       />
       <PageSection>

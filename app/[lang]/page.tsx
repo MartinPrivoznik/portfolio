@@ -16,7 +16,7 @@ export default async function HomePage({ params }: LocaleParams) {
     <>
       <Hero lang={lang} />
       <PageSection>
-        <div className="flex w-full flex-col gap-4 lg:flex-row lg:gap-6 xl:px-20">
+        <div className="flex w-full max-w-wide flex-col gap-4 lg:flex-row lg:gap-6">
           <div className="w-full lg:w-1/2">
             <PositionCards
               lang={lang}
