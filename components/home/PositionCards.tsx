@@ -6,7 +6,7 @@ import {
   Divider,
   Image,
 } from "@heroui/react";
-import { useTranslation } from "@/app/i18n";
+import { getTranslation } from "@/app/i18n";
 import type { Position } from "@/types";
 import { Reveal } from "../animations/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -24,7 +24,7 @@ export const PositionCards = async ({
   title,
   positions,
 }: PositionCardsProps) => {
-  const { t } = await useTranslation(lang);
+  const { t } = await getTranslation(lang);
   return (
     <div className="flex w-full flex-col items-center">
       <SectionHeading>{title}</SectionHeading>
@@ -34,7 +34,7 @@ export const PositionCards = async ({
             <Card className="h-full max-w-card border-1 border-divider dark:border-0">
               <CardHeader className="flex gap-3">
                 <Image
-                  alt={`${position.name} logo`}
+                  alt=""
                   height={40}
                   radius="sm"
                   src={position.logoUrl}
@@ -42,7 +42,10 @@ export const PositionCards = async ({
                 />
                 <div className="flex flex-col">
                   <h3 className="text-medium">
-                    {t(position.role)} {t("at")} {position.name}
+                    {t("positionAt", {
+                      role: t(position.role),
+                      company: position.name,
+                    })}
                   </h3>
                   <p className="type-meta">{position.urlText}</p>
                 </div>

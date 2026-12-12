@@ -1,12 +1,12 @@
 import { Progress } from "@heroui/react";
-import { useTranslation } from "@/app/i18n";
+import { getTranslation } from "@/app/i18n";
 import { siteConfig } from "@/config/site";
 import { Reveal } from "../animations/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
 /** Language skills as read-only percentage bars. */
 export const CvCommunication = async ({ lang }: { lang: string }) => {
-  const { t } = await useTranslation(lang);
+  const { t } = await getTranslation(lang);
   return (
     <div className="mx-auto flex w-full max-w-narrow flex-col items-center">
       <SectionHeading>{t("communication")}</SectionHeading>

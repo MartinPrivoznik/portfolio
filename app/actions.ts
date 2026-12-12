@@ -1,17 +1,16 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 "use server";
 import nodemailer from "nodemailer";
 
 import { ContactFormType } from "@/types";
 import SMTPTransport from "nodemailer/lib/smtp-transport";
 import Mail from "nodemailer/lib/mailer";
-import { useTranslation } from "./i18n";
+import { getTranslation } from "./i18n";
 import { contactFormValidationSchema } from "@/validators/contactFormValidationSchema";
 
 export async function sendContactEmail(
   formData: ContactFormType
 ): Promise<boolean> {
-  const { t } = await useTranslation("en");
+  const { t } = await getTranslation("en");
   const schema = contactFormValidationSchema(t);
   const isValid = await schema.isValid(formData);
 
@@ -20,7 +19,7 @@ export async function sendContactEmail(
   // Verify Cloudflare Turnstile token
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
   if (!turnstileSecret || !formData.captchaToken) {
-    console.log("Missing Turnstile configuration or token");
+    console.error("Missing Turnstile configuration or token");
     return false;
   }
 
@@ -45,7 +44,7 @@ export async function sendContactEmail(
       return false;
     }
   } catch (error) {
-    console.log("Turnstile verification error:", error);
+    console.error("Turnstile verification error:", error);
     return false;
   }
 
@@ -78,7 +77,7 @@ export async function sendContactEmail(
       return true;
     }
   } catch (error) {
-    console.log(error);
+    console.error(error);
     transport.close();
   }
   return false;

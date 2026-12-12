@@ -1,4 +1,4 @@
-import { useTranslation } from "@/app/i18n";
+import { getTranslation } from "@/app/i18n";
 import { siteConfig } from "@/config/site";
 import { Reveal } from "../animations/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -8,7 +8,7 @@ import { PositionHeader } from "./PositionHeader";
 
 /** Past positions on a vertical timeline, newest first. */
 export const CvEmploymentHistory = async ({ lang }: { lang: string }) => {
-  const { t } = await useTranslation(lang);
+  const { t } = await getTranslation(lang);
   const positions = siteConfig.experiences;
   return (
     <div className="mx-auto flex w-full max-w-content flex-col items-center">
@@ -19,7 +19,7 @@ export const CvEmploymentHistory = async ({ lang }: { lang: string }) => {
             key={position.name}
             className="relative pb-8 pl-8 last:pb-2 sm:pl-10"
           >
-            {/* timeline line, stops at the last item's dot */}
+            {/* timeline line centred under the 16px dot, stops at the last item */}
             {i < positions.length - 1 && (
               <span
                 className="absolute bottom-0 left-[7px] top-8 w-0.5 bg-default-200"

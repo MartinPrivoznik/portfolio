@@ -29,3 +29,6 @@ export type Position = {
   logoUrl: string;
   skills: SkillTag[];
 };
+
+/** Route params of every page and layout under `app/[lang]`. */
+export type LocaleParams = { params: Promise<{ lang: string }> };

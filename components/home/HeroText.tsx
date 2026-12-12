@@ -1,10 +1,10 @@
-import { useTranslation } from "@/app/i18n";
+import { getTranslation } from "@/app/i18n";
 import { Reveal } from "../animations/Reveal";
 import { CtaLink } from "../ui/CtaLink";
 
 /** Greeting, tagline and the two main calls to action of the home page. */
 export const HeroText = async ({ lang }: { lang: string }) => {
-  const { t } = await useTranslation(lang);
+  const { t } = await getTranslation(lang);
   return (
     <div className="flex flex-col gap-3 py-3">
       <Reveal slide>

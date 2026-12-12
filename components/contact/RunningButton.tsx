@@ -1,52 +1,51 @@
 "use client";
 
-import { Button, Spinner } from "@heroui/react";
-import React, { useEffect, useState } from "react";
-import { AnyObjectSchema } from "yup";
+import { Button, Spinner, cn } from "@heroui/react";
+import { useState } from "react";
+import type { AnyObjectSchema } from "yup";
+import type { ContactFormType } from "@/types";
 
-interface IRunningButtonProps {
+type RunningButtonProps = {
   loading: boolean;
   validationSchema: AnyObjectSchema;
-  formData: any;
+  formData: ContactFormType;
   text: string;
-}
+};
 
+/** Submit button that jumps away from the cursor while the form is invalid. */
 export const RunningButton = ({
   loading,
   validationSchema,
   formData,
   text,
-}: IRunningButtonProps) => {
+}: RunningButtonProps) => {
   const [ranLeft, setRanLeft] = useState(false);
+  const [lastFormData, setLastFormData] = useState(formData);
 
-  useEffect(() => {
+  // Come back whenever the form changes (state adjusted during render, no effect needed).
+  if (formData !== lastFormData) {
+    setLastFormData(formData);
     setRanLeft(false);
-  }, [formData]);
+  }
 
   const handleMouseEnter = () => {
     try {
       validationSchema.validateSync(formData);
-    } catch (error) {
+    } catch {
       setRanLeft(!ranLeft);
     }
   };
 
   return (
-    <>
-      <Button
-        type="submit"
-        className={`mt-3 md:mt-0 !transition-all ${
-          ranLeft ? "mr-0 md:mr-[50%]" : "mr-0"
-        }`}
-        color="primary"
-        disabled={loading}
-        onMouseEnter={handleMouseEnter}
-      >
-        {text}
-        {loading && <Spinner color="default" size="sm" />}
-      </Button>
-    </>
+    <Button
+      type="submit"
+      className={cn("mt-3 !transition-all md:mt-0", ranLeft && "md:mr-[50%]")}
+      color="primary"
+      isDisabled={loading}
+      onMouseEnter={handleMouseEnter}
+    >
+      {text}
+      {loading && <Spinner color="default" size="sm" />}
+    </Button>
   );
 };
-
-export default RunningButton;

@@ -1,15 +1,14 @@
 import { Divider, Image, cn } from "@heroui/react";
-import { useTranslation } from "@/app/i18n";
+import { getTranslation } from "@/app/i18n";
 import { siteConfig } from "@/config/site";
-import { calculateMyAge } from "@/helpers/Calculator";
-import { formatAge } from "@/helpers/formatAge";
+import { getAge } from "@/helpers/age";
 import { Reveal } from "../animations/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
 /** About page topics, text and photo alternating sides. */
 export const AboutMeList = async ({ lang }: { lang: string }) => {
-  const { t } = await useTranslation(lang);
-  const age = calculateMyAge();
+  const { t } = await getTranslation(lang);
+  const age = getAge();
 
   return (
     <div className="flex w-full max-w-page flex-col items-center px-5 md:px-10">
@@ -27,7 +26,7 @@ export const AboutMeList = async ({ lang }: { lang: string }) => {
                 <SectionHeading align="start">{t(section.name)}</SectionHeading>
                 <Reveal>
                   <p className="type-body">
-                    {formatAge(t(section.desc), age)}
+                    {t(section.desc, { age })}
                   </p>
                 </Reveal>
               </div>

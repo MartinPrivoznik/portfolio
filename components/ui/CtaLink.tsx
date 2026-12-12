@@ -1,6 +1,6 @@
 import { button, cn } from "@heroui/react";
 import NextLink from "next/link";
-import { buildUrl } from "@/helpers/UrlBuilder";
+import { buildUrl } from "@/helpers/url";
 
 const variants = {
   primary: button({ color: "primary", radius: "full", variant: "shadow" }),

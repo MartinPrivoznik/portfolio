@@ -4,6 +4,13 @@ import type { Position } from "@/types";
  * Mostly translation keys for strings
  */
 export const siteConfig = {
+  /** Canonical origin, used for absolute URLs in metadata, JSON-LD and the sitemap. */
+  url: "https://privoznik.dev",
+  /** Used in JSON-LD and to compute the age shown on the about page. */
+  birthDate: "2000-09-20",
+  /** Legal name of the current employer, for JSON-LD. */
+  employer: "Operátor ICT",
+  googleAnalyticsId: "G-K7MDGX1K5T",
   name: "MartinPrivoznik",
   title: "siteTitle",
   description: "siteDescription",
@@ -31,30 +38,8 @@ export const siteConfig = {
       flagSrc: "/images/languages/groot.webp",
     },
   ],
-  defaultLocales: "en",
+  defaultLocale: "en",
   navItems: [
-    {
-      label: "home",
-      href: "/",
-    },
-    {
-      label: "about",
-      href: "/about",
-    },
-    {
-      label: "projects",
-      href: "/projects",
-    },
-    {
-      label: "cv",
-      href: "/cv",
-    },
-    {
-      label: "contact",
-      href: "/contact",
-    },
-  ],
-  navMenuItems: [
     {
       label: "home",
       href: "/",
@@ -376,16 +361,19 @@ export const siteConfig = {
   ],
   uselessProjects: [
     {
+      name: "middleFingerName",
       url: "/projects/middleFinger",
       imgPath: "/images/uselessProjects/middleFinger/thumbnail.webp",
       isExternal: false,
     },
     {
+      name: "countdown420Name",
       url: "https://420-countdown.com/",
       imgPath: "/images/uselessProjects/420-countdown/420-mascot.webp",
       isExternal: true,
     },
     {
+      name: "vseTesterName",
       url: "https://vse-tester.privoznik.dev/",
       imgPath:
         "https://pr.vse.cz/wp-content/uploads/page/58/VSE_logo_CZ_circle_black.jpg",

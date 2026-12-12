@@ -1,12 +1,12 @@
 import { Link } from "@heroui/react";
-import { useTranslation } from "@/app/i18n";
+import { getTranslation } from "@/app/i18n";
 import { siteConfig } from "@/config/site";
 import { Reveal } from "../animations/Reveal";
-import { GithubIcon } from "../icons";
+import { GithubIcon } from "../ui/Icons";
 import { SectionHeading } from "../ui/SectionHeading";
 
 export const CvAchievements = async ({ lang }: { lang: string }) => {
-  const { t } = await useTranslation(lang);
+  const { t } = await getTranslation(lang);
   return (
     <div className="mx-auto flex w-full max-w-wide flex-col items-center">
       <SectionHeading>{t("achievements")}</SectionHeading>
@@ -18,11 +18,11 @@ export const CvAchievements = async ({ lang }: { lang: string }) => {
                 <div className="flex flex-col">
                   <h3 className="type-card-title">{t(achievement.name)}</h3>
                   <span className="type-meta">
-                    {`${t(achievement.subdesc)}, ${t("issuedBy")} `}
+                    {`${t(achievement.subdesc)} · `}
                     <Link href={achievement.issuerLink} isExternal size="sm">
                       {achievement.issuer}
                     </Link>
-                    {` ${t("on")} ${t(achievement.date)}`}
+                    {` · ${t(achievement.date)}`}
                   </span>
                 </div>
                 <Link

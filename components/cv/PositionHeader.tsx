@@ -1,5 +1,5 @@
 import { Link } from "@heroui/react";
-import { useTranslation } from "@/app/i18n";
+import { getTranslation } from "@/app/i18n";
 import type { Position } from "@/types";
 import { CompanyLogo } from "./CompanyLogo";
 
@@ -19,7 +19,7 @@ export const PositionHeader = async ({
   position,
   layout = "split",
 }: PositionHeaderProps) => {
-  const { t } = await useTranslation(lang);
+  const { t } = await getTranslation(lang);
   const stacked = layout === "stacked";
 
   const company = (
@@ -39,7 +39,6 @@ export const PositionHeader = async ({
     <div className={stacked ? "flex items-center gap-4" : "flex items-start gap-4"}>
       <CompanyLogo
         src={position.logoUrl}
-        name={position.name}
         size={stacked ? "lg" : "md"}
       />
       {stacked ? (

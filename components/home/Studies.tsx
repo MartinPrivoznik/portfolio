@@ -1,12 +1,12 @@
 import { Card, CardBody, CardHeader, Image } from "@heroui/react";
-import { useTranslation } from "@/app/i18n";
+import { getTranslation } from "@/app/i18n";
 import { siteConfig } from "@/config/site";
 import { Reveal } from "../animations/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
 /** Home page overview of schools as a row of cards with their logos. */
 export const Studies = async ({ lang, title }: { lang: string; title: string }) => {
-  const { t } = await useTranslation(lang);
+  const { t } = await getTranslation(lang);
   return (
     <div className="flex w-full flex-col items-center">
       <SectionHeading>{title}</SectionHeading>

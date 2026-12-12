@@ -1,40 +1,23 @@
-"use client";
+import { ProjectsView } from "@/components/projects/ProjectsView";
+import { RealProjects } from "@/components/projects/RealProjects";
+import { UselessProjects } from "@/components/projects/UselessProjects";
+import { buildPageMetadata } from "@/helpers/metadata";
+import type { LocaleParams } from "@/types";
 
-import { use } from "react";
-import { useTranslation } from "@/app/i18n/client";
-import { ProjectList } from "@/components/projects/ProjectList";
-import { SubpageHeader } from "@/components/shared/SubpageHeader";
-import { PageSection } from "@/components/ui/PageSection";
-import IInternationalizedPageParams from "@/models/IInternationalizedPageParams";
-import { useState } from "react";
+export const generateMetadata = async ({ params }: LocaleParams) =>
+  buildPageMetadata({
+    lang: (await params).lang,
+    path: "/projects",
+    titleKey: "projects",
+    descriptionKey: "projectsDescription",
+  });
 
-export default function ProjectsPage({
-  params,
-}: {
-  params: Promise<IInternationalizedPageParams>;
-}) {
-  const { lang } = use(params);
-  const { t } = useTranslation();
-  const [uselessProjects, setUselessProjects] = useState<boolean>(false);
-
+export default async function ProjectsPage({ params }: LocaleParams) {
+  const { lang } = await params;
   return (
-    <>
-      <SubpageHeader
-        heading={`${uselessProjects ? `${t("Useless")} ` : ""}${t("projects")}`}
-        subheading={`${t("showCaseOfSomeOfMy")} ${
-          uselessProjects ? `${t("useless4pad")} ` : ""
-        }${t("work")}`}
-        imgSrc="/images/programmingHead-min.webp"
-        imgWidth={500}
-        imgHeight={300}
-      />
-      <PageSection>
-        <ProjectList
-          uselessProjects={uselessProjects}
-          setUselessProjects={setUselessProjects}
-          lang={lang}
-        />
-      </PageSection>
-    </>
+    <ProjectsView
+      realProjects={<RealProjects lang={lang} />}
+      uselessProjects={<UselessProjects lang={lang} />}
+    />
   );
 }

@@ -1,5 +1,5 @@
 import { Divider } from "@heroui/react";
-import { useTranslation } from "@/app/i18n";
+import { getTranslation } from "@/app/i18n";
 import { HideOnScroll } from "@/components/animations/HideOnScroll";
 import { CvAchievements } from "@/components/cv/Achievements";
 import { CvCommunication } from "@/components/cv/Communication";
@@ -10,19 +10,24 @@ import { CvPageHeading } from "@/components/cv/PageHeading";
 import { Techstack } from "@/components/shared/Techstack";
 import { CtaGroup } from "@/components/ui/CtaGroup";
 import { PageSection } from "@/components/ui/PageSection";
-import IInternationalizedPageParams from "@/models/IInternationalizedPageParams";
+import { buildPageMetadata } from "@/helpers/metadata";
+import type { LocaleParams } from "@/types";
 
-export default async function CvPage({
-  params,
-}: {
-  params: Promise<IInternationalizedPageParams>;
-}) {
+export const generateMetadata = async ({ params }: LocaleParams) =>
+  buildPageMetadata({
+    lang: (await params).lang,
+    path: "/cv",
+    titleKey: "cv",
+    descriptionKey: "cvDescription",
+  });
+
+export default async function CvPage({ params }: LocaleParams) {
   const { lang } = await params;
-  const { t } = await useTranslation(lang);
+  const { t } = await getTranslation(lang);
 
   return (
     <>
-      <CvPageHeading lang={lang} />
+      <CvPageHeading />
       <PageSection>
         <div className="flex w-full flex-col gap-6 lg:flex-row lg:gap-0">
           <HideOnScroll>

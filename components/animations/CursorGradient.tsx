@@ -1,48 +1,43 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
+/**
+ * Soft light that follows the mouse across the page. Desktop dark mode only:
+ * on a light background it would be invisible.
+ */
 export const CursorGradient = () => {
-  const [x, setX] = useState<number>();
-  const [y, setY] = useState<number>();
-  const [lastMouseYOffset, _setLastMouseYOffset] = useState<number>();
-
-  const lastMouseYOffsetRef = useRef(lastMouseYOffset);
-  const setLastMouseYOffset = (n: number) => {
-    lastMouseYOffsetRef.current = n;
-    _setLastMouseYOffset(n);
-  };
+  const [position, setPosition] = useState<{ x: number; y: number }>();
+  const lastClientY = useRef<number>(undefined);
 
   useEffect(() => {
-    const updateMousePosition = (ev: MouseEvent) => {
-      const { clientX, clientY } = ev;
-      setX(clientX);
-      setY(clientY + window.scrollY);
-      setLastMouseYOffset(clientY);
+    const onMouseMove = ({ clientX, clientY }: MouseEvent) => {
+      lastClientY.current = clientY;
+      setPosition({ x: clientX, y: clientY + window.scrollY });
+    };
+    const onScroll = () => {
+      if (lastClientY.current === undefined) return;
+      const y = lastClientY.current + window.scrollY;
+      setPosition((current) => current && { ...current, y });
     };
 
-    const handleScroll = (e: Event) => {
-      if (lastMouseYOffsetRef.current)
-        setY(lastMouseYOffsetRef.current + window.scrollY);
-    };
-
-    window.addEventListener("mousemove", updateMousePosition);
-    window.addEventListener("scroll", handleScroll);
-
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("scroll", onScroll);
     return () => {
-      window.removeEventListener("mousemove", updateMousePosition);
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
   return (
-    <>
-      <div
-        className="fixed pointer-events-none opacity-10 inset-0 z-50 hidden md:block lg:absolute transition duration-300"
-        style={{
-          backgroundImage: `radial-gradient(300px at ${x}px ${y}px, #fff, transparent 80%)`,
-        }}
-      ></div>
-    </>
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-50 hidden opacity-10 transition duration-300 md:dark:block lg:absolute"
+      style={
+        position && {
+          backgroundImage: `radial-gradient(300px at ${position.x}px ${position.y}px, white, transparent 80%)`,
+        }
+      }
+    />
   );
 };

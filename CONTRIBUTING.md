@@ -22,12 +22,13 @@ Example: `fix: navbar links on mobile`
 
 - Every user-facing string goes through i18next. Do not hardcode text in components.
 - Add each new key to **all four** locale files in `app/i18n/locales/` (`en`, `cs`, `chewbacca`, `groot`). The joke locales should stay in character.
-- In server components use `useTranslation` from `@/app/i18n` (async); in client components use the one from `@/app/i18n/client`.
+- In server components use `await getTranslation(lang)` from `@/app/i18n`; in client components use `useTranslation()` from `@/app/i18n/client`.
+- Translate whole sentences with interpolation (`"positionAt": "{{role}} at {{company}}"`) instead of joining several keys, so word order works in every language.
 
 ## Links and routing
 
 - Pages belong under `app/[lang]/`.
-- Build internal links with `buildUrl(lang, path)` from `helpers/UrlBuilder.ts`, never by hand, so English keeps its unprefixed URLs.
+- Build internal links with `buildUrl(lang, path)` from `helpers/url.ts`, never by hand, so English keeps its unprefixed URLs.
 - When adding a page, add it to `navItems` in `config/site.ts` if it should appear in the navigation and sitemap.
 - The joke locales are kept out of search engines (excluded from `app/sitemap.ts` and disallowed in `public/robots.txt`); keep it that way for new pages.
 
@@ -39,5 +40,6 @@ Example: `fix: navbar links on mobile`
 ## Code style
 
 - TypeScript throughout; import with the `@/` path alias.
-- Style with Tailwind classes and the shared variants in `components/primitives.ts`; use HeroUI components where one exists.
+- Style with Tailwind using the tokens in `tailwind.config.ts` and the `type-*` / shared classes in `styles/globals.css`; no arbitrary values or hex colours in components. Reuse the components in `components/ui/` and use HeroUI components where one exists.
+- Run `npm run lint` as well as `npm run build`.
 - Never commit `.env*.local` files or real credentials.

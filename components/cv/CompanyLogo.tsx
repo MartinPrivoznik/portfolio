@@ -4,12 +4,9 @@ import Image from "next/image";
 /**
  * Company logo on a white tile, styled like the techstack icons:
  * greyscale by default, in colour when the surrounding `group` is hovered.
+ * Decorative: the company name is always shown next to it.
  */
-export const CompanyLogo = (props: {
-  src: string;
-  name: string;
-  size?: "md" | "lg";
-}) => {
+export const CompanyLogo = (props: { src: string; size?: "md" | "lg" }) => {
   const box = props.size === "lg" ? "size-16" : "size-12";
   const px = props.size === "lg" ? 64 : 48;
 
@@ -22,7 +19,7 @@ export const CompanyLogo = (props: {
     >
       <Image
         src={props.src}
-        alt={`${props.name} logo`}
+        alt=""
         width={px}
         height={px}
         className="h-full w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300"

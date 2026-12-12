@@ -1,20 +1,21 @@
-import { Metadata, Viewport } from "next";
-import { siteConfig } from "@/config/site";
-import { Navbar } from "@/components/navbar";
-import { CursorGradient } from "@/components/animations/CursorGradient";
-import { Footer } from "@/components/Footer";
-import IInternationalizedPageParams from "@/models/IInternationalizedPageParams";
-import { useTranslation } from "../i18n";
-import { dir } from "i18next";
-import clsx from "clsx";
-import { fontSans } from "@/config/fonts";
+import "@/styles/globals.css";
+import { cn } from "@heroui/react";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Providers } from "../providers";
+import { dir } from "i18next";
+import type { Metadata, Viewport } from "next";
+import type { Person, WithContext } from "schema-dts";
+import { CursorGradient } from "@/components/animations/CursorGradient";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { fontSans } from "@/config/fonts";
+import { siteConfig } from "@/config/site";
+import { getAge } from "@/helpers/age";
+import { buildAlternates } from "@/helpers/metadata";
+import { buildUrl } from "@/helpers/url";
+import type { LocaleParams } from "@/types";
+import { getTranslation } from "../i18n";
 import { getResources } from "../i18n/resources";
-import { WithContext } from "schema-dts";
-import { calculateMyAge } from "@/helpers/Calculator";
-import { formatAge } from "@/helpers/formatAge";
-import { buildUrl } from "@/helpers/UrlBuilder";
+import { Providers } from "../providers";
 
 export async function generateStaticParams() {
   return siteConfig.siteLocales.map((lang) => ({ lang }));
@@ -30,15 +31,9 @@ export const viewport: Viewport = {
 
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<IInternationalizedPageParams>;
-}): Promise<Metadata> {
-  // eslint-disable-next-line react-hooks/rules-of-hooks
+}: LocaleParams): Promise<Metadata> {
   const { lang } = await params;
-  const { t } = await useTranslation(lang);
-  const alternateLanguages = Object.fromEntries(
-    siteConfig.siteLocales.map((locale) => [locale, buildUrl(locale, "/")]),
-  );
+  const { t } = await getTranslation(lang);
 
   return {
     title: {
@@ -46,8 +41,8 @@ export async function generateMetadata({
       template: `%s | ${t(siteConfig.title)}`,
     },
     description: t(siteConfig.description),
-    metadataBase: new URL("https://privoznik.dev"),
-    authors: { name: "Martin Přívozník" },
+    metadataBase: new URL(siteConfig.url),
+    authors: { name: t(siteConfig.name) },
     icons: {
       icon: "/favicon.ico",
       shortcut: "/favicon.ico",
@@ -61,7 +56,7 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "website",
-      url: `https://privoznik.dev${buildUrl(lang, "/")}`,
+      url: buildUrl(lang, "/"),
       title: t(siteConfig.name),
       description: t(siteConfig.description),
       images: [{ url: "/logo192.png", alt: t(siteConfig.name) }],
@@ -72,67 +67,53 @@ export async function generateMetadata({
     },
     keywords: t(siteConfig.keywords),
     robots: "index, follow",
-    alternates: {
-      canonical: buildUrl(lang, "/"),
-      languages: alternateLanguages,
-    },
+    alternates: buildAlternates(lang, "/"),
     category: "CV",
   };
 }
 
-export default async function RootLayout({
+export default async function LocaleLayout({
   children,
   params,
-}: {
-  children: React.ReactNode;
-  params: Promise<IInternationalizedPageParams>;
-}) {
+}: LocaleParams & { children: React.ReactNode }) {
   const { lang } = await params;
-  const { t } = await useTranslation(lang);
-  const age = calculateMyAge();
+  const { t } = await getTranslation(lang);
 
-  const jsonLd: WithContext<any> = {
+  const jsonLd: WithContext<Person> = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: t("MartinPrivoznik"),
-    url: "https://privoznik.dev",
-    sameAs: [
-      "https://www.linkedin.com/in/martin-p%C5%99%C3%ADvozn%C3%ADk-5b16a0192/",
-      "https://github.com/MartinPrivoznik",
-    ],
+    name: t(siteConfig.name),
+    url: siteConfig.url,
+    sameAs: [siteConfig.links.linkedIn, siteConfig.links.github],
     jobTitle: t("softwareEngineer"),
     worksFor: {
       "@type": "Organization",
-      name: "Operátor ICT",
+      name: siteConfig.employer,
     },
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: t("uoePrague"),
     },
-    description: formatAge(t("basicInformationDesc"), age),
+    description: t("basicInformationDesc", { age: getAge() }),
     address: {
       "@type": "PostalAddress",
       addressLocality: t("prague"),
       addressCountry: t("czechRepublic"),
     },
-    birthDate: "2000-09-20",
+    birthDate: siteConfig.birthDate,
   };
 
   return (
     <html lang={lang} dir={dir(lang)} suppressHydrationWarning>
-      <head />
       <body
-        className={clsx(
-          "bg-background font-sans antialiased",
-          fontSans.variable,
-        )}
+        className={cn("bg-background font-sans antialiased", fontSans.variable)}
       >
         <Providers
           lang={lang}
           resources={getResources(lang)}
           themeProps={{ attribute: "class", defaultTheme: "dark" }}
         >
-          <div className="relative flex flex-col min-h-screen">
+          <div className="relative flex min-h-screen flex-col">
             <CursorGradient />
             <Navbar lang={lang} />
             <main className="w-full flex-grow">{children}</main>
@@ -144,7 +125,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </body>
-      <GoogleAnalytics gaId="G-K7MDGX1K5T" />
+      <GoogleAnalytics gaId={siteConfig.googleAnalyticsId} />
     </html>
   );
 }

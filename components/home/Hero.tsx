@@ -1,11 +1,15 @@
 import Image from "next/image";
+import { getTranslation } from "@/app/i18n";
+import { siteConfig } from "@/config/site";
 import heroImg from "@/public/images/hero-min.webp";
 import { HideOnScroll } from "../animations/HideOnScroll";
 import { SlideIn } from "../animations/SlideIn";
 import { HeroText } from "./HeroText";
 
 /** Home page header: greeting and main links on the left, portrait on the right. */
-export const Hero = ({ lang }: { lang: string }) => (
+export const Hero = async ({ lang }: { lang: string }) => {
+  const { t } = await getTranslation(lang);
+  return (
   <HideOnScroll variant="hero" className="pt-16">
     <div className="relative flex min-h-hero w-full border-b border-divider px-5 md:px-24">
       <div className="hidden w-1/6 lg:block" />
@@ -16,7 +20,7 @@ export const Hero = ({ lang }: { lang: string }) => (
       >
         <Image
           src={heroImg}
-          alt="Martin Přívozník"
+          alt={t(siteConfig.name)}
           width={800}
           height={600}
           priority
@@ -28,3 +32,4 @@ export const Hero = ({ lang }: { lang: string }) => (
     </div>
   </HideOnScroll>
 );
+};

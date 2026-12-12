@@ -1,5 +1,6 @@
-const { heroui } = require("@heroui/react");
-const defaultTheme = require("tailwindcss/defaultTheme");
+import { heroui } from "@heroui/react";
+import type { Config } from "tailwindcss";
+import defaultTheme from "tailwindcss/defaultTheme";
 
 /**
  * Design tokens. Components pick a token or a `type-*` / shared utility from
@@ -12,8 +13,7 @@ const brand = {
   to: "#b249f8",
 };
 
-/** @type {import('tailwindcss').Config} */
-module.exports = {
+const config: Config = {
   content: [
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
@@ -42,6 +42,7 @@ module.exports = {
       },
       minHeight: {
         hero: "17.5rem", // hero and subpage header band
+        message: "78vh", // 404 and error pages
       },
     },
   },
@@ -69,3 +70,5 @@ module.exports = {
     }),
   ],
 };
+
+export default config;

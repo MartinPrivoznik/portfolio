@@ -1,17 +1,22 @@
-import { useTranslation } from "@/app/i18n";
+import { getTranslation } from "@/app/i18n";
 import { AboutMeList } from "@/components/about/AboutMeList";
 import { SubpageHeader } from "@/components/shared/SubpageHeader";
 import { CtaGroup } from "@/components/ui/CtaGroup";
 import { PageSection } from "@/components/ui/PageSection";
-import IInternationalizedPageParams from "@/models/IInternationalizedPageParams";
+import { buildPageMetadata } from "@/helpers/metadata";
+import type { LocaleParams } from "@/types";
 
-export default async function AboutPage({
-  params,
-}: {
-  params: Promise<IInternationalizedPageParams>;
-}) {
+export const generateMetadata = async ({ params }: LocaleParams) =>
+  buildPageMetadata({
+    lang: (await params).lang,
+    path: "/about",
+    titleKey: "aboutMe",
+    descriptionKey: "aboutMeDescription",
+  });
+
+export default async function AboutPage({ params }: LocaleParams) {
   const { lang } = await params;
-  const { t } = await useTranslation(lang);
+  const { t } = await getTranslation(lang);
   return (
     <>
       <SubpageHeader

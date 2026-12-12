@@ -1,11 +1,7 @@
-import { Fira_Code as FontMono, Inter as FontSans } from "next/font/google"
+import { Inter as FontSans } from "next/font/google";
 
+/** Exposed as `--font-sans`, which `fontFamily.sans` in tailwind.config.ts uses. */
 export const fontSans = FontSans({
   subsets: ["latin"],
   variable: "--font-sans",
-})
-
-export const fontMono = FontMono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
+});

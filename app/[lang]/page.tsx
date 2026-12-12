@@ -6,16 +6,12 @@ import { Studies } from "@/components/home/Studies";
 import { Techstack } from "@/components/shared/Techstack";
 import { CtaGroup } from "@/components/ui/CtaGroup";
 import { PageSection } from "@/components/ui/PageSection";
-import IInternationalizedPageParams from "@/models/IInternationalizedPageParams";
-import { useTranslation } from "../i18n";
+import type { LocaleParams } from "@/types";
+import { getTranslation } from "../i18n";
 
-export default async function HomePage({
-  params,
-}: {
-  params: Promise<IInternationalizedPageParams>;
-}) {
+export default async function HomePage({ params }: LocaleParams) {
   const { lang } = await params;
-  const { t } = await useTranslation(lang);
+  const { t } = await getTranslation(lang);
   return (
     <>
       <Hero lang={lang} />

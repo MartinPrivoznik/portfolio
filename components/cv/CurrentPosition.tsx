@@ -1,4 +1,4 @@
-import { useTranslation } from "@/app/i18n";
+import { getTranslation } from "@/app/i18n";
 import { siteConfig } from "@/config/site";
 import { Reveal } from "../animations/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -7,7 +7,7 @@ import { SurfaceCard } from "../ui/SurfaceCard";
 import { PositionHeader } from "./PositionHeader";
 
 export const CvCurrentPosition = async ({ lang }: { lang: string }) => {
-  const { t } = await useTranslation(lang);
+  const { t } = await getTranslation(lang);
   return (
     <div className="flex h-full w-full flex-col items-center">
       <SectionHeading>{t("currentPositions")}</SectionHeading>

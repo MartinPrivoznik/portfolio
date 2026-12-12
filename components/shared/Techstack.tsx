@@ -1,6 +1,6 @@
 import { siteConfig } from "@/config/site";
 import Image from "next/image";
-import { useTranslation } from "@/app/i18n";
+import { getTranslation } from "@/app/i18n";
 import { Reveal } from "../animations/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 import { SurfaceCard } from "../ui/SurfaceCard";
@@ -10,8 +10,8 @@ type TechCategory = {
   items: { iconPath: string; name: string }[];
 };
 
-export const Techstack = async (props: { lang: string }) => {
-  const { t } = await useTranslation(props.lang);
+export const Techstack = async ({ lang }: { lang: string }) => {
+  const { t } = await getTranslation(lang);
 
   const categories: TechCategory[] = [
     { title: t("frameworks"), items: siteConfig.services.techstack.frameworks },

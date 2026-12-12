@@ -13,11 +13,10 @@ import {
 } from "@heroui/react";
 import { useTranslation } from "@/app/i18n/client";
 
-export const CvPageHeading = (props: { lang: string }) => {
+/** CV header; the "[.pdf]" link next to the title is a rick roll. */
+export const CvPageHeading = () => {
   const { t } = useTranslation();
-  const [postHeadingText, setPostHeadingText] = useState<string | undefined>(
-    "[.pdf]",
-  );
+  const [showPdfJoke, setShowPdfJoke] = useState(true);
   const [subHeadingText, setSubHeadingText] = useState<string>(
     t("soIDontHaveToSendPdf"),
   );
@@ -26,7 +25,7 @@ export const CvPageHeading = (props: { lang: string }) => {
   const toggleRickRoll = () => {
     modal.onOpen();
     setSubHeadingText(t("whatDidYouThinkGoWatchThisPage"));
-    setPostHeadingText(undefined);
+    setShowPdfJoke(false);
   };
 
   return (
@@ -38,8 +37,8 @@ export const CvPageHeading = (props: { lang: string }) => {
         imgWidth={430}
         imgHeight={300}
         headingAction={
-          postHeadingText
-            ? { label: postHeadingText, onPress: toggleRickRoll }
+          showPdfJoke
+            ? { label: t("pdfLink"), onPress: toggleRickRoll }
             : undefined
         }
       />
@@ -48,11 +47,11 @@ export const CvPageHeading = (props: { lang: string }) => {
           {(onClose) => (
             <>
               <ModalHeader className="flex flex-col gap-1">
-                Brrrrrrrr
+                {t("rickRollTitle")}
               </ModalHeader>
               <ModalBody>
                 <iframe
-                  className="w-full h-[350px] sm:h-[500px]"
+                  className="aspect-video w-full"
                   src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1"
                   title="Rick Astley - Never Gonna Give You Up (Official Music Video)"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

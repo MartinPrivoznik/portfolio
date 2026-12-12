@@ -1,16 +1,21 @@
-import { useTranslation } from "@/app/i18n";
+import { getTranslation } from "@/app/i18n";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { SubpageHeader } from "@/components/shared/SubpageHeader";
 import { PageSection } from "@/components/ui/PageSection";
-import IInternationalizedPageParams from "@/models/IInternationalizedPageParams";
+import { buildPageMetadata } from "@/helpers/metadata";
+import type { LocaleParams } from "@/types";
 
-export default async function ContactPage({
-  params,
-}: {
-  params: Promise<IInternationalizedPageParams>;
-}) {
+export const generateMetadata = async ({ params }: LocaleParams) =>
+  buildPageMetadata({
+    lang: (await params).lang,
+    path: "/contact",
+    titleKey: "contact",
+    descriptionKey: "contactDescription",
+  });
+
+export default async function ContactPage({ params }: LocaleParams) {
   const { lang } = await params;
-  const { t } = await useTranslation(lang);
+  const { t } = await getTranslation(lang);
   return (
     <>
       <SubpageHeader
@@ -21,7 +26,7 @@ export default async function ContactPage({
         imgHeight={300}
       />
       <PageSection>
-        <ContactForm lang={lang} />
+        <ContactForm />
       </PageSection>
     </>
   );

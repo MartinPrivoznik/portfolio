@@ -41,7 +41,7 @@ The site runs at <http://localhost:3000>. The contact form only works when the v
 | `npm run dev` | Start the dev server (webpack) |
 | `npm run build` | Production build (webpack), also type-checks |
 | `npm run start` | Serve the production build |
-| `npm run lint` | Run ESLint via `next lint` |
+| `npm run lint` | Run ESLint (flat config in `eslint.config.mjs`) |
 
 ## Project structure
 
@@ -49,10 +49,12 @@ The site runs at <http://localhost:3000>. The contact form only works when the v
 app/[lang]/      Localized pages (home, about, projects, cv, contact)
 app/i18n/        i18next setup and locale JSON files
 app/actions.ts   Server action that sends contact form emails
-components/      UI components, grouped by page
+components/      ui/ primitives, layout/ shell, shared/ sections, one folder per page
 config/site.ts   Site content: navigation, experience, studies, locales
-helpers/         URL building and small utilities
-middleware.ts    Serves the default locale (en) without a URL prefix
+helpers/         URL building, page metadata and small utilities
+proxy.ts         Serves the default locale (en) without a URL prefix
+styles/          Global CSS: type scale and shared utilities
+tailwind.config.ts  Design tokens
 public/          Static assets and robots.txt
 ```
 

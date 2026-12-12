@@ -1,42 +1,43 @@
 "use client";
 
 import { Input, Textarea } from "@heroui/react";
-import { Form, Formik } from "formik";
-import { ContactFormType } from "@/types";
-import RunningButton from "./RunningButton";
-import { useTranslation } from "@/app/i18n/client";
-import { contactFormValidationSchema } from "@/validators/contactFormValidationSchema";
 import { Turnstile } from "@marsidev/react-turnstile";
+import { Form, Formik } from "formik";
+import { useMemo } from "react";
+import { useTranslation } from "@/app/i18n/client";
+import type { ContactFormType } from "@/types";
+import { contactFormValidationSchema } from "@/validators/contactFormValidationSchema";
+import { RunningButton } from "./RunningButton";
 
-interface IContactFormInputProps {
+// Cloudflare's public "always passes" test key, used when no site key is configured.
+const TURNSTILE_TEST_SITE_KEY = "1x00000000000000000000AA";
+
+const initialValues: ContactFormType = {
+  fullName: "",
+  email: "",
+  text: "",
+  captchaToken: "",
+};
+
+type ContactFormInputsProps = {
   loading: boolean;
-  handleSubmit: (values: ContactFormType) => {};
+  handleSubmit: (values: ContactFormType) => Promise<void>;
   errorSendingEmail: boolean;
-  lang: string;
-}
+};
 
 export const ContactFormInputs = ({
   loading,
   handleSubmit,
   errorSendingEmail,
-  lang,
-}: IContactFormInputProps) => {
+}: ContactFormInputsProps) => {
   const { t } = useTranslation();
-
-  const contactFormInitialProps = {
-    fullName: "",
-    email: "",
-    text: "",
-    captchaToken: "",
-  } as ContactFormType;
+  const validationSchema = useMemo(() => contactFormValidationSchema(t), [t]);
 
   return (
     <Formik
-      initialValues={contactFormInitialProps}
-      validationSchema={contactFormValidationSchema(t)}
-      onSubmit={(values, actions) => {
-        handleSubmit(values);
-      }}
+      initialValues={initialValues}
+      validationSchema={validationSchema}
+      onSubmit={handleSubmit}
     >
       {(props) => {
         return (
@@ -102,14 +103,14 @@ export const ContactFormInputs = ({
             <div className="flex flex-col md:flex-row w-full mt-4">
               <div className="w-full md:w-2/3">
                 {errorSendingEmail && (
-                  <p className="text-danger">
+                  <p className="text-small text-danger">
                     {t("contactFormSubmissionError")}
                   </p>
                 )}
               </div>
               <div className="w-full md:w-1/3 flex items-center justify-end">
                 <RunningButton
-                  validationSchema={contactFormValidationSchema(t)}
+                  validationSchema={validationSchema}
                   formData={props.values}
                   loading={loading}
                   text={t("sendEmail")}
@@ -120,7 +121,7 @@ export const ContactFormInputs = ({
               <Turnstile
                 siteKey={
                   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
-                  "1x00000000000000000000AA"
+                  TURNSTILE_TEST_SITE_KEY
                 }
                 onSuccess={(token) => {
                   props.setFieldValue("captchaToken", token);
@@ -133,7 +134,7 @@ export const ContactFormInputs = ({
                 }}
               />
               {props.errors.captchaToken && props.touched.captchaToken && (
-                <p className="text-danger text-sm mt-1">
+                <p className="mt-1 text-small text-danger">
                   {props.errors.captchaToken}
                 </p>
               )}

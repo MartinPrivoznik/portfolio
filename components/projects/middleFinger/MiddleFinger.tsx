@@ -2,53 +2,29 @@
 
 import { useEffect, useState } from "react";
 
+// Must match the sprite in styles/midfing.css.
 const imageCount = 24;
 const imageWidth = 250;
 
+/** Sprite animation whose frame follows the mouse across the middle 60 % of the page. */
 export const MiddleFinger = () => {
-  const [x, setX] = useState<number>(0);
-  const [backgroundPositionX, setBackgroundPositionX] = useState<number>(0);
+  const [backgroundPositionX, setBackgroundPositionX] = useState(0);
 
   useEffect(() => {
-    const updateMousePosition = (ev: MouseEvent) => {
-      const { clientX, clientY } = ev;
-      setX(clientX);
+    const onMouseMove = ({ clientX }: MouseEvent) => {
+      const width = document.body.clientWidth;
+      const left = width * 0.2;
+      const boundsWidth = width * 0.6;
+      const position = clientX - left;
+      if (position <= 0 || position >= boundsWidth) return;
+
+      const frame = Math.floor(position / (boundsWidth / imageCount));
+      setBackgroundPositionX(-frame * imageWidth);
     };
 
-    window.addEventListener("mousemove", updateMousePosition);
-
-    return () => {
-      window.removeEventListener("mousemove", updateMousePosition);
-    };
+    window.addEventListener("mousemove", onMouseMove);
+    return () => window.removeEventListener("mousemove", onMouseMove);
   }, []);
 
-  useEffect(() => {
-    const isInBounds = (boundAxis: number) => {
-      const rightBoundMax = rightBound - leftBound;
-      return boundAxis > 0 && boundAxis < rightBoundMax;
-    };
-
-    const leftBound = window.document.body.clientWidth * 0.2;
-    const rightBound = window.document.body.clientWidth * 0.8;
-    const boundsWidth = rightBound - leftBound;
-    const treshHoldWidth = boundsWidth / imageCount;
-
-    const boundPosition = x - leftBound;
-    const backgroundIndex = Math.floor(boundPosition / treshHoldWidth);
-    const newBackgroundPositionX = backgroundIndex * imageWidth * -1;
-
-    if (
-      isInBounds(boundPosition) &&
-      newBackgroundPositionX !== backgroundPositionX
-    ) {
-      setBackgroundPositionX(newBackgroundPositionX);
-    }
-  }, [x, backgroundPositionX]);
-
-  return (
-    <div
-      className="midfing"
-      style={{ backgroundPositionX: backgroundPositionX }}
-    ></div>
-  );
+  return <div className="midfing" style={{ backgroundPositionX }} />;
 };

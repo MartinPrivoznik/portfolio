@@ -1,14 +1,11 @@
 "use client";
 
 import { Button } from "@heroui/react";
-import { Reveal } from "../animations/Reveal";
-import { Dispatch, SetStateAction } from "react";
 import { useTranslation } from "@/app/i18n/client";
+import { Reveal } from "../animations/Reveal";
 
-export const EmailSentView = (props: {
-  setShowEmailSentView: Dispatch<SetStateAction<boolean>>;
-  lang: string;
-}) => {
+/** Confirmation shown after the contact form was sent. */
+export const EmailSentView = ({ onSendAnother }: { onSendAnother: () => void }) => {
   const { t } = useTranslation();
   return (
     <div className="flex w-full max-w-narrow flex-col items-center">
@@ -18,10 +15,7 @@ export const EmailSentView = (props: {
             {t("messageSentAlert1")} <br />
             {t("messageSentAlert2")}
           </h2>
-          <Button
-            color="primary"
-            onPress={() => props.setShowEmailSentView(false)}
-          >
+          <Button color="primary" onPress={onSendAnother}>
             {t("sendNextEmail")}
           </Button>
         </div>

@@ -2,12 +2,12 @@
 
 import { Reveal } from "../animations/Reveal";
 import { useState } from "react";
-import { ContactFormType } from "@/types";
+import type { ContactFormType } from "@/types";
 import { sendContactEmail } from "@/app/actions";
-import { ContactFormInputs } from "./Form";
+import { ContactFormInputs } from "./ContactFormInputs";
 import { EmailSentView } from "./EmailSentView";
 
-export const ContactForm = (props: { lang: string }) => {
+export const ContactForm = () => {
   const [loading, setLoading] = useState(false);
   const [showEmailSentView, setShowEmailSentView] = useState(false);
   const [errorSendingEmail, setErrorSendingEmail] = useState(false);
@@ -32,16 +32,12 @@ export const ContactForm = (props: { lang: string }) => {
             loading={loading}
             errorSendingEmail={errorSendingEmail}
             handleSubmit={handleSubmit}
-            lang={props.lang}
           />
         </Reveal>
       )}
 
       {showEmailSentView && (
-        <EmailSentView
-          lang={props.lang}
-          setShowEmailSentView={setShowEmailSentView}
-        />
+        <EmailSentView onSendAnother={() => setShowEmailSentView(false)} />
       )}
     </div>
   );

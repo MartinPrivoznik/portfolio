@@ -8,36 +8,33 @@ import {
   Modal,
   ModalBody,
   ModalContent,
-  ModalHeader,
+  cn,
   useDisclosure,
 } from "@heroui/react";
 import { useTheme } from "next-themes";
 import { useIsSSR } from "@react-aria/ssr";
-import clsx from "clsx";
 
-import { SunFilledIcon, MoonFilledIcon } from "@/components/icons";
+import { MoonFilledIcon, SunFilledIcon } from "../ui/Icons";
 import { useTranslation } from "@/app/i18n/client";
 import Image from "next/image";
 
-export interface ThemeSwitchProps {
+type ThemeSwitchProps = {
   className?: string;
   classNames?: SwitchProps["classNames"];
-  lang: string;
-}
+};
 
-export const ThemeSwitch: FC<ThemeSwitchProps> = ({
-  className,
-  classNames,
-  lang,
-}) => {
+/** Light/dark toggle; switching to light mode earns a "you monster" meme. */
+export const ThemeSwitch: FC<ThemeSwitchProps> = ({ className, classNames }) => {
   const { theme, setTheme } = useTheme();
   const isSSR = useIsSSR();
   const { t } = useTranslation();
 
   const youMonsterModal = useDisclosure();
 
+  const isLight = theme === "light" || isSSR;
+
   const onChange = () => {
-    theme === "light" ? setTheme("dark") : setTheme("light");
+    setTheme(theme === "light" ? "dark" : "light");
     if (theme === "dark") {
       youMonsterModal.onOpen();
     }
@@ -51,17 +48,15 @@ export const ThemeSwitch: FC<ThemeSwitchProps> = ({
     getInputProps,
     getWrapperProps,
   } = useSwitch({
-    isSelected: theme === "light" || isSSR,
-    "aria-label": `Switch to ${
-      theme === "light" || isSSR ? "dark" : "light"
-    } mode`,
+    isSelected: isLight,
+    "aria-label": t(isLight ? "switchToDarkMode" : "switchToLightMode"),
     onChange,
   });
 
   return (
     <Component
       {...getBaseProps({
-        className: clsx(
+        className: cn(
           "px-px transition-opacity hover:opacity-80 cursor-pointer",
           className,
           classNames?.base,
@@ -74,7 +69,7 @@ export const ThemeSwitch: FC<ThemeSwitchProps> = ({
       <div
         {...getWrapperProps()}
         className={slots.wrapper({
-          class: clsx(
+          class: cn(
             [
               "w-auto h-auto",
               "bg-transparent",
@@ -102,22 +97,14 @@ export const ThemeSwitch: FC<ThemeSwitchProps> = ({
         size="2xl"
       >
         <ModalContent>
-          {(onClose) => (
-            <>
-              <ModalBody>
-                <div className="px-0 py-6">
-                  <Image
-                    src={"/images/memes/youmonster.webp"}
-                    alt="youmonster"
-                    className=""
-                    width={639}
-                    height={337}
-                    priority={true}
-                  />
-                </div>
-              </ModalBody>
-            </>
-          )}
+          <ModalBody className="py-6">
+            <Image
+              src="/images/memes/youmonster.webp"
+              alt={t("youMonster")}
+              width={639}
+              height={337}
+            />
+          </ModalBody>
         </ModalContent>
       </Modal>
     </Component>
