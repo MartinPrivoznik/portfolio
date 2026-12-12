@@ -7,6 +7,10 @@
   body {
     @apply min-h-screen overflow-x-hidden;
   }
+  /* framer-motion's useScroll measures scroll targets against <html>. */
+  html {
+    @apply relative;
+  }
 }
 
 @layer components {

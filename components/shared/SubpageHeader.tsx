@@ -81,7 +81,7 @@ export const SubpageHeader = ({
               priority
               onLoad={() => setImageLoaded(true)}
               className={cn(
-                "absolute bottom-0 block h-full transition-[right] duration-1000 max-md:max-h-full max-md:max-w-none",
+                "absolute bottom-0 block h-full w-auto transition-[right] duration-1000 max-md:max-h-full max-md:max-w-none",
                 cutout
                   ? "-right-20 sm:right-0 lg:right-52 xl:right-72 2xl:right-[28rem]"
                   : "-right-52 md:right-0",

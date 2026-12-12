@@ -5,22 +5,15 @@ import { Reveal } from "../animations/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 import { SurfaceCard } from "../ui/SurfaceCard";
 
-type TechCategory = {
-  title: string;
-  items: { iconPath: string; name: string }[];
-};
-
 export const Techstack = async ({ lang }: { lang: string }) => {
   const { t } = await getTranslation(lang);
+  const { techstack } = siteConfig.services;
 
-  const categories: TechCategory[] = [
-    { title: t("frameworks"), items: siteConfig.services.techstack.frameworks },
-    {
-      title: t("programmingLanguages"),
-      items: siteConfig.services.techstack.programmingLanguages,
-    },
-    { title: t("databases"), items: siteConfig.services.techstack.databases },
-    { title: t("automation"), items: siteConfig.services.techstack.automation },
+  const categories = [
+    { title: t("frameworks"), items: techstack.frameworks },
+    { title: t("programmingLanguages"), items: techstack.programmingLanguages },
+    { title: t("databases"), items: techstack.databases },
+    { title: t("automation"), items: techstack.automation },
   ];
 
   return (
@@ -28,9 +21,9 @@ export const Techstack = async ({ lang }: { lang: string }) => {
       <SectionHeading>{t("techstack")}</SectionHeading>
       <Reveal>
         <div className="w-full space-y-3 pt-6">
-          {categories.map((category) => (
+          {categories.map((category, i) => (
             <SurfaceCard
-              key={category.title}
+              key={i}
               padding="sm"
               className="gap-2 sm:flex-row sm:items-center sm:gap-3"
             >
@@ -39,7 +32,11 @@ export const Techstack = async ({ lang }: { lang: string }) => {
               </h3>
               <div className="flex items-center gap-2 flex-wrap">
                 {category.items.map((tech) => (
-                  <div key={tech.name} className="group/tech relative" title={tech.name}>
+                  <div
+                    key={tech.name}
+                    className="group/tech relative"
+                    title={tech.name}
+                  >
                     <div className="p-2 rounded-lg bg-content1/50 hover:bg-content1 transition-all duration-300 hover:scale-110 hover:shadow-md border border-transparent hover:border-primary/20">
                       <Image
                         src={tech.iconPath}
