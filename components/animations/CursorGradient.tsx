@@ -38,7 +38,7 @@ export const CursorGradient = () => {
   return (
     <>
       <div
-        className="fixed pointer-events-none opacity-10 inset-0 z-50 lg:absolute transition duration-300 backdrop-div"
+        className="fixed pointer-events-none opacity-10 inset-0 z-50 hidden md:block lg:absolute transition duration-300"
         style={{
           backgroundImage: `radial-gradient(300px at ${x}px ${y}px, #fff, transparent 80%)`,
         }}

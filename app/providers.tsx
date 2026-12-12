@@ -1,24 +1,32 @@
 "use client";
 
-import * as React from "react";
 import { HeroUIProvider } from "@heroui/react";
+import type { Resource } from "i18next";
 import { useRouter } from "next/navigation";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
-import { CookiesProvider } from "react-cookie";
+import { I18nProvider } from "./i18n/client";
 
-export interface ProvidersProps {
+type ProvidersProps = {
   children: React.ReactNode;
+  lang: string;
+  /** Translations of the current language, for client components. */
+  resources: Resource;
   themeProps?: React.ComponentProps<typeof NextThemesProvider>;
-}
+};
 
-export function Providers({ children, themeProps }: ProvidersProps) {
+export function Providers({
+  children,
+  lang,
+  resources,
+  themeProps,
+}: ProvidersProps) {
   const router = useRouter();
 
   return (
-    <CookiesProvider>
+    <I18nProvider lang={lang} resources={resources}>
       <HeroUIProvider navigate={router.push}>
         <NextThemesProvider {...themeProps}>{children}</NextThemesProvider>
       </HeroUIProvider>
-    </CookiesProvider>
+    </I18nProvider>
   );
 }

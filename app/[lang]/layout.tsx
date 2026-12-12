@@ -10,6 +10,7 @@ import clsx from "clsx";
 import { fontSans } from "@/config/fonts";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Providers } from "../providers";
+import { getResources } from "../i18n/resources";
 import { WithContext } from "schema-dts";
 import { calculateMyAge } from "@/helpers/Calculator";
 import { formatAge } from "@/helpers/formatAge";
@@ -126,7 +127,11 @@ export default async function RootLayout({
           fontSans.variable,
         )}
       >
-        <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
+        <Providers
+          lang={lang}
+          resources={getResources(lang)}
+          themeProps={{ attribute: "class", defaultTheme: "dark" }}
+        >
           <div className="relative flex flex-col min-h-screen">
             <CursorGradient />
             <Navbar lang={lang} />

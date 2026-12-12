@@ -1,4 +1,4 @@
-export type SiteConfig = typeof siteConfig;
+import type { Position } from "@/types";
 
 /**
  * Mostly translation keys for strings
@@ -101,7 +101,7 @@ export const siteConfig = {
         { text: "CI/CD", importance: "default" },
       ],
     },
-  ],
+  ] satisfies Position[],
   experiences: [
     {
       name: "Foxentry",
@@ -188,7 +188,7 @@ export const siteConfig = {
         { text: "MSSQL", importance: "default" },
       ],
     },
-  ],
+  ] satisfies Position[],
   studies: [
     {
       name: "spsseName",

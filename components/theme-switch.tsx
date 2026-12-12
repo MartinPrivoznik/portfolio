@@ -32,7 +32,7 @@ export const ThemeSwitch: FC<ThemeSwitchProps> = ({
 }) => {
   const { theme, setTheme } = useTheme();
   const isSSR = useIsSSR();
-  const { t } = useTranslation(lang);
+  const { t } = useTranslation();
 
   const youMonsterModal = useDisclosure();
 

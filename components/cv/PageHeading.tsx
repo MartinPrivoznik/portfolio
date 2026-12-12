@@ -14,7 +14,7 @@ import {
 import { useTranslation } from "@/app/i18n/client";
 
 export const CvPageHeading = (props: { lang: string }) => {
-  const { t } = useTranslation(props.lang);
+  const { t } = useTranslation();
   const [postHeadingText, setPostHeadingText] = useState<string | undefined>(
     "[.pdf]",
   );
@@ -37,8 +37,11 @@ export const CvPageHeading = (props: { lang: string }) => {
         imgSrc="/images/about/1-min.webp"
         imgWidth={430}
         imgHeight={300}
-        postHeadingText={postHeadingText}
-        postHeadingClickAction={toggleRickRoll}
+        headingAction={
+          postHeadingText
+            ? { label: postHeadingText, onPress: toggleRickRoll }
+            : undefined
+        }
       />
       <Modal isOpen={modal.isOpen} onOpenChange={modal.onOpenChange} size="2xl">
         <ModalContent>

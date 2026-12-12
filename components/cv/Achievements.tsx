@@ -1,58 +1,50 @@
-import { siteConfig } from "@/config/site";
-import { RevealSlide } from "../animations/RevealSlide";
-import { subtitle } from "../primitives";
-import { Reveal } from "../animations/Reveal";
 import { Link } from "@heroui/react";
-import { GithubIcon } from "../icons";
 import { useTranslation } from "@/app/i18n";
+import { siteConfig } from "@/config/site";
+import { Reveal } from "../animations/Reveal";
+import { GithubIcon } from "../icons";
+import { SectionHeading } from "../ui/SectionHeading";
 
-export const CvAchievements = async (props: { lang: string }) => {
-  const { t } = await useTranslation(props.lang);
+export const CvAchievements = async ({ lang }: { lang: string }) => {
+  const { t } = await useTranslation(lang);
   return (
-    <div className="flex flex-col items-center w-full max-w-[1000px]">
-      <RevealSlide width="fit-content">
-        <h3 className={subtitle({ class: "mt-2 text-center" })}>
-          {t("achievements")}
-        </h3>
-      </RevealSlide>
-      <div className="px-5 w-full">
-        {siteConfig.cv.achievements.map((s, i) => (
-          <Reveal fullWidth key={i}>
-            <div className="w-full">
-              <div className="flex flex-col w-full px-5 pb-5">
-                <div className="flex w-full items-center">
-                  <div className="flex flex-col">
-                    <h4 className={subtitle({ class: "mt-2 mb-0" })}>
-                      {t(s.name)}
-                    </h4>
-                    <span className="text-small text-default-500">
-                      {t(s.subdesc)}, {t("issuedBy")}{" "}
-                      <Link href={s.issuerLink} isExternal>
-                        {s.issuer}
-                      </Link>{" "}
-                      {t("on")} {t(s.date)}
-                    </span>
-                  </div>
-                  <div className="ml-auto w-[20%] text-end">
-                    <Link isExternal href={s.gitLink} aria-label="Github">
-                      <GithubIcon className="text-default-500" />
+    <div className="mx-auto flex w-full max-w-wide flex-col items-center">
+      <SectionHeading>{t("achievements")}</SectionHeading>
+      <ul className="flex w-full flex-col gap-5 px-5 pt-4">
+        {siteConfig.cv.achievements.map((achievement) => (
+          <li key={achievement.name}>
+            <Reveal className="w-full">
+              <div className="flex items-center gap-4">
+                <div className="flex flex-col">
+                  <h3 className="type-card-title">{t(achievement.name)}</h3>
+                  <span className="type-meta">
+                    {`${t(achievement.subdesc)}, ${t("issuedBy")} `}
+                    <Link href={achievement.issuerLink} isExternal size="sm">
+                      {achievement.issuer}
                     </Link>
-                  </div>
+                    {` ${t("on")} ${t(achievement.date)}`}
+                  </span>
                 </div>
-                <p className="pt-2 text-justify">{t(s.desc)}</p>
-                <div className="flex w-full justify-center mt-5">
-                  <iframe
-                    style={{ width: "60%", minWidth: 300, minHeight: 250 }}
-                    src="https://www.youtube.com/embed/RuPYUzX7cac"
-                    title="Středoškolská odborná činnost - 10 - Martin Přívozník - Tux-Man pro FPGA"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  ></iframe>
-                </div>
+                <Link
+                  isExternal
+                  href={achievement.gitLink}
+                  aria-label="GitHub"
+                  className="ml-auto text-default-500"
+                >
+                  <GithubIcon />
+                </Link>
               </div>
-            </div>
-          </Reveal>
+              <p className="type-body pt-2">{t(achievement.desc)}</p>
+              <iframe
+                className="mx-auto mt-5 aspect-video w-full max-w-xl"
+                src={achievement.videoEmbedLink}
+                title={t(achievement.name)}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              />
+            </Reveal>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 };

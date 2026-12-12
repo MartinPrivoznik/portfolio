@@ -1,6 +1,7 @@
 import { useTranslation } from "@/app/i18n";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { SubpageHeader } from "@/components/shared/SubpageHeader";
+import { PageSection } from "@/components/ui/PageSection";
 import IInternationalizedPageParams from "@/models/IInternationalizedPageParams";
 
 export default async function ContactPage({
@@ -19,11 +20,9 @@ export default async function ContactPage({
         imgWidth={430}
         imgHeight={300}
       />
-      <section className="flex flex-col items-center justify-center gap-4 pb-8 md:pb-10 pt-3 w-full overflow-x-hidden">
-        <div className="container flex flex-col items-center justify-center gap-4">
-          <ContactForm lang={lang} />
-        </div>
-      </section>
+      <PageSection>
+        <ContactForm lang={lang} />
+      </PageSection>
     </>
   );
 }

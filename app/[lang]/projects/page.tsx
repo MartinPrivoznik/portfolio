@@ -4,6 +4,7 @@ import { use } from "react";
 import { useTranslation } from "@/app/i18n/client";
 import { ProjectList } from "@/components/projects/ProjectList";
 import { SubpageHeader } from "@/components/shared/SubpageHeader";
+import { PageSection } from "@/components/ui/PageSection";
 import IInternationalizedPageParams from "@/models/IInternationalizedPageParams";
 import { useState } from "react";
 
@@ -13,7 +14,7 @@ export default function ProjectsPage({
   params: Promise<IInternationalizedPageParams>;
 }) {
   const { lang } = use(params);
-  const { t } = useTranslation(lang);
+  const { t } = useTranslation();
   const [uselessProjects, setUselessProjects] = useState<boolean>(false);
 
   return (
@@ -27,13 +28,13 @@ export default function ProjectsPage({
         imgWidth={500}
         imgHeight={300}
       />
-      <div className="w-full flex justify-center">
+      <PageSection>
         <ProjectList
           uselessProjects={uselessProjects}
           setUselessProjects={setUselessProjects}
           lang={lang}
         />
-      </div>
+      </PageSection>
     </>
   );
 }

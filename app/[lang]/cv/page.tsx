@@ -1,21 +1,18 @@
+import { Divider } from "@heroui/react";
 import { useTranslation } from "@/app/i18n";
-import { HideOnScrollSoft } from "@/components/animations/HideOnScrollSoft";
-import { RevealSlide } from "@/components/animations/RevealSlide";
+import { HideOnScroll } from "@/components/animations/HideOnScroll";
 import { CvAchievements } from "@/components/cv/Achievements";
 import { CvCommunication } from "@/components/cv/Communication";
 import { CvCurrentPosition } from "@/components/cv/CurrentPosition";
 import { CvEducation } from "@/components/cv/Education";
 import { CvEmploymentHistory } from "@/components/cv/EmploymentHistory";
 import { CvPageHeading } from "@/components/cv/PageHeading";
-import { CvSkills } from "@/components/cv/Skills";
-import { subtitle } from "@/components/primitives";
 import { Techstack } from "@/components/shared/Techstack";
-import { buildUrl } from "@/helpers/UrlBuilder";
+import { CtaGroup } from "@/components/ui/CtaGroup";
+import { PageSection } from "@/components/ui/PageSection";
 import IInternationalizedPageParams from "@/models/IInternationalizedPageParams";
-import { Divider, button as buttonStyles } from "@heroui/react";
-import Link from "next/link";
 
-export default async function CVPage({
+export default async function CvPage({
   params,
 }: {
   params: Promise<IInternationalizedPageParams>;
@@ -26,57 +23,41 @@ export default async function CVPage({
   return (
     <>
       <CvPageHeading lang={lang} />
-      <section className="flex flex-col items-center justify-center gap-4 pb-8 md:pb-10 pt-3 w-full overflow-x-hidden">
-        <div className="container flex flex-col items-center justify-center gap-4">
-          <div className="flex flex-col lg:flex-row w-full mb-3">
-            <HideOnScrollSoft fullWidth>
-              <CvCurrentPosition lang={lang} />
-            </HideOnScrollSoft>
-            <Divider className="lg:hidden" />
-            <HideOnScrollSoft fullWidth>
-              <Techstack lang={lang} />
-            </HideOnScrollSoft>
-          </div>
-          <Divider />
-          <HideOnScrollSoft>
-            <CvEmploymentHistory lang={lang} />
-          </HideOnScrollSoft>
-          <Divider />
-          <div className="flex flex-col lg:flex-row w-full">
-            <HideOnScrollSoft fullWidth>
-              <CvEducation lang={lang} />
-            </HideOnScrollSoft>
-            <Divider className="lg:hidden" />
-            <HideOnScrollSoft fullWidth>
-              <CvCommunication lang={lang} />
-            </HideOnScrollSoft>
-          </div>
-          <Divider />
-          <HideOnScrollSoft>
-            <CvAchievements lang={lang} />
-          </HideOnScrollSoft>
-          <Divider />
-          <RevealSlide width="fit-content">
-            <h2 className={subtitle({ class: "mt-2 text-center" })}>
-              {t("contactSubheading")}
-            </h2>
-          </RevealSlide>
-          <div className="flex gap-3 sm:gap-6">
-            <Link
-              href={buildUrl(lang, "/contact")}
-              className={
-                buttonStyles({
-                  color: "primary",
-                  radius: "full",
-                  variant: "shadow",
-                }) + " font-semibold"
-              }
-            >
-              {t("contactMe")}
-            </Link>
-          </div>
+      <PageSection>
+        <div className="flex w-full flex-col gap-6 lg:flex-row lg:gap-0">
+          <HideOnScroll>
+            <CvCurrentPosition lang={lang} />
+          </HideOnScroll>
+          <Divider className="lg:hidden" />
+          <HideOnScroll>
+            <Techstack lang={lang} />
+          </HideOnScroll>
         </div>
-      </section>
+        <Divider />
+        <HideOnScroll>
+          <CvEmploymentHistory lang={lang} />
+        </HideOnScroll>
+        <Divider />
+        <div className="flex w-full flex-col gap-6 lg:flex-row lg:gap-0">
+          <HideOnScroll>
+            <CvEducation lang={lang} />
+          </HideOnScroll>
+          <Divider className="lg:hidden" />
+          <HideOnScroll>
+            <CvCommunication lang={lang} />
+          </HideOnScroll>
+        </div>
+        <Divider />
+        <HideOnScroll>
+          <CvAchievements lang={lang} />
+        </HideOnScroll>
+        <Divider />
+        <CtaGroup
+          lang={lang}
+          heading={t("contactSubheading")}
+          links={[{ href: "/contact", label: t("contactMe") }]}
+        />
+      </PageSection>
     </>
   );
 }

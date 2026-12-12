@@ -31,7 +31,7 @@ const LanguagesDropdown = dynamic(
 );
 
 export const Navbar = (props: { lang: string }) => {
-  const { t } = useTranslation(props.lang);
+  const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const path = usePathname();
 

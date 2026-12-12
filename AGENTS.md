@@ -21,14 +21,16 @@ Note: `npm run lint` calls `next lint`, which was removed in Next 16, so it may 
 ### Translations
 - Single namespace: `app/i18n/locales/<lang>/globals.json`.
 - The server `useTranslation` creates a fresh i18next instance per call; the `react-hooks/rules-of-hooks` eslint-disable comments around it are intentional (it is not a real hook).
-- The client `useTranslation` syncs language with the `i18next` cookie.
+- Client components get translations from `I18nProvider` (`app/i18n/client.tsx`): the `[lang]` layout passes the current language's resources from `app/i18n/resources.ts`, and the client instance initialises synchronously so hydration matches the server HTML. The client `useTranslation()` takes no arguments.
 
 ### Contact form
 `components/contact/*` (Formik + Yup schema in `validators/contactFormValidationSchema.ts`, Turnstile widget) calls the server action `sendContactEmail` in `app/actions.ts`, which re-validates with the same schema, verifies the Turnstile token with Cloudflare, then sends mail via nodemailer SMTP. It returns a boolean, not error details.
 
 ### UI
 - `app/providers.tsx` wraps HeroUI, next-themes and react-cookie providers.
-- Scroll/reveal animations (`Reveal`, `RevealSlide`, `HideOnScroll`) are in `components/animations/`.
+- Design tokens (content widths, brand colours, font) live in `tailwind.config.js`; the type scale (`type-*`) and shared class combinations (`surface-card`) are in `styles/globals.css`. Pick a token or a `type-*` role instead of arbitrary values (`max-w-[…]`, `text-[…]`, hex colours) or a raw `text-<size>` + `font-<weight>` combination.
+- Shared building blocks are in `components/ui/` (`PageSection`, `SectionHeading`, `CtaLink`, `CtaGroup`, `SurfaceCard`, `SkillChips`). Compose pages from them instead of copying markup; merge classes with `cn` from `@heroui/react` so a `className` from outside overrides the defaults.
+- Animations are in `components/animations/`: `Reveal` (fade up on scroll into view; `slide` adds the primary wipe used on headings), `HideOnScroll` (`hero` / `soft` presets), `SlideIn`. Use them from server components rather than making a whole section a client component.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

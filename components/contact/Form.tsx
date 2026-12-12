@@ -21,7 +21,7 @@ export const ContactFormInputs = ({
   errorSendingEmail,
   lang,
 }: IContactFormInputProps) => {
-  const { t } = useTranslation(lang);
+  const { t } = useTranslation();
 
   const contactFormInitialProps = {
     fullName: "",

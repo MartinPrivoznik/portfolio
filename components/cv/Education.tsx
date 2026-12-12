@@ -1,38 +1,31 @@
-import { siteConfig } from "@/config/site";
-import { RevealSlide } from "../animations/RevealSlide";
-import { subtitle } from "../primitives";
-import { Reveal } from "../animations/Reveal";
 import { Link } from "@heroui/react";
 import { useTranslation } from "@/app/i18n";
+import { siteConfig } from "@/config/site";
+import { Reveal } from "../animations/Reveal";
+import { SectionHeading } from "../ui/SectionHeading";
 
-export const CvEducation = async (props: { lang: string }) => {
-  const { t } = await useTranslation(props.lang);
+export const CvEducation = async ({ lang }: { lang: string }) => {
+  const { t } = await useTranslation(lang);
   return (
-    <div className="flex flex-col items-center w-full max-w-[1000px]">
-      <RevealSlide width="fit-content">
-        <h3 className={subtitle({ class: "mt-2 text-center" })}>
-          {t("education")}
-        </h3>
-      </RevealSlide>
-      <div className="px-5 w-full">
-        {siteConfig.studies.map((s, i) => (
-          <Reveal fullWidth key={i}>
-            <div className="w-full">
-              <div className="flex flex-col w-full px-5 pb-5">
-                <h4 className={subtitle({ class: "mt-2 mb-0" })}>
-                  {t(s.name)} - {t(s.field)}
-                </h4>
-                <span className="text-small text-default-500">
-                  {t(s.period)} - {t(s.status)}
-                </span>
-                <Link href={s.url} isExternal>
-                  {s.urlText}
-                </Link>
-              </div>
-            </div>
-          </Reveal>
+    <div className="mx-auto flex w-full max-w-wide flex-col items-center">
+      <SectionHeading>{t("education")}</SectionHeading>
+      <ul className="flex w-full flex-col gap-5 px-5 pt-4">
+        {siteConfig.studies.map((study) => (
+          <li key={study.name}>
+            <Reveal className="w-full">
+              <h3 className="type-card-title">
+                {t(study.name)} - {t(study.field)}
+              </h3>
+              <span className="type-meta">
+                {t(study.period)} - {t(study.status)}
+              </span>
+              <Link href={study.url} isExternal className="w-fit">
+                {study.urlText}
+              </Link>
+            </Reveal>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 };

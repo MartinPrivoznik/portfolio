@@ -2,31 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
-html,
-body {
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-.hero-image,
-.subpage-hero-image {
-  transition: right 1s;
-}
-
-@media only screen and (max-width: 1023px) {
-  .hero-image {
-    max-height: 100%;
-    width: auto;
+@layer base {
+  html,
+  body {
+    @apply min-h-screen overflow-x-hidden;
   }
 }
 
-@media only screen and (max-width: 767px) {
-  .subpage-hero-image {
-    max-height: 100%;
-    max-width: none;
+@layer components {
+  /*
+   * Type scale. Pick the role, not a size, and don't combine a `type-*`
+   * class with `text-<size>` or `font-<weight>` on the same element.
+   */
+  .type-display {
+    @apply text-4xl font-semibold tracking-tight xl:text-6xl;
+  }
+  .type-page-title {
+    @apply text-3xl font-semibold tracking-tight lg:text-4xl;
+  }
+  .type-section {
+    @apply text-lg text-default-600 lg:text-xl;
+  }
+  .type-card-title {
+    @apply text-lg font-semibold leading-snug;
+  }
+  .type-body {
+    @apply leading-relaxed text-default-700;
+  }
+  .type-meta {
+    @apply text-small text-default-500;
+  }
+  .type-label {
+    @apply text-tiny font-semibold uppercase tracking-wide text-default-600;
   }
 
-  .backdrop-div {
-    display: none;
+  /* Card surface shared by the CV cards and the techstack panel. */
+  .surface-card {
+    @apply rounded-xl border border-default-200/40 bg-gradient-to-r from-default-50/40 to-default-100/40 transition-all duration-300 hover:border-primary/30 hover:shadow-sm;
   }
 }

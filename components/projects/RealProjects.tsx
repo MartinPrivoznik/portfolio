@@ -2,20 +2,19 @@
 
 import { siteConfig } from "@/config/site";
 import { Divider, Chip, Link } from "@heroui/react";
-import { subtitle } from "../primitives";
 import { Reveal } from "../animations/Reveal";
 import { useTranslation } from "@/app/i18n/client";
 
 export const RealProjects = (props: { lang: string }) => {
-  const { t } = useTranslation(props.lang);
+  const { t } = useTranslation();
   return (
     <>
-      {siteConfig.projects.map((p, i) => (
-        <Reveal key={i} fullWidth>
-          <div className="w-full px-6 md:px-24 lg:px-32 xl:px-64 mt-5">
-            <div className="flex flex-col w-full px-5 pb-5">
-              <h3 className={subtitle({ class: "mt-2 mb-0" })}>{t(p.name)}</h3>
-              <span className="text-small text-default-500">
+      {siteConfig.projects.map((p) => (
+        <Reveal key={p.name} className="w-full">
+          <div className="mx-auto w-full max-w-content">
+            <div className="flex w-full flex-col px-5 pb-5">
+              <h2 className="type-card-title">{t(p.name)}</h2>
+              <span className="type-meta">
                 {t(p.shortDescription)}
               </span>
               {p.links ? (
@@ -32,11 +31,11 @@ export const RealProjects = (props: { lang: string }) => {
               ) : (
                 <span className="text-primary">{t("notPublic")}</span>
               )}
-              <p className="pt-2 text-justify">{t(p.text)}</p>
+              <p className="type-body pt-2">{t(p.text)}</p>
               <div className="flex flex-wrap mt-3 gap-2">
-                {p.technologies.map((t, i) => (
-                  <Chip key={i} color="primary">
-                    {t}
+                {p.technologies.map((technology) => (
+                  <Chip key={technology} color="primary">
+                    {technology}
                   </Chip>
                 ))}
               </div>

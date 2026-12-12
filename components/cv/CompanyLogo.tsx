@@ -1,3 +1,4 @@
+import { cn } from "@heroui/react";
 import Image from "next/image";
 
 /**
@@ -9,12 +10,15 @@ export const CompanyLogo = (props: {
   name: string;
   size?: "md" | "lg";
 }) => {
-  const box = props.size === "lg" ? "h-16 w-16" : "h-12 w-12";
+  const box = props.size === "lg" ? "size-16" : "size-12";
   const px = props.size === "lg" ? 64 : 48;
 
   return (
     <div
-      className={`${box} shrink-0 overflow-hidden rounded-xl bg-white border border-default-200 shadow-sm transition-all duration-300 group-hover:border-primary/30 group-hover:shadow-md`}
+      className={cn(
+        box,
+        "shrink-0 overflow-hidden rounded-xl bg-white border border-default-200 shadow-sm transition-all duration-300 group-hover:border-primary/30 group-hover:shadow-md",
+      )}
     >
       <Image
         src={props.src}

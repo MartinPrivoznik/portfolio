@@ -10,3 +10,22 @@ export type ContactFormType = {
   text: string;
   captchaToken: string;
 };
+
+/** Technology tag shown as a chip; `primary` marks the main technologies. */
+export type SkillTag = {
+  text: string;
+  importance: "primary" | "default";
+};
+
+/** A job, current or past. String fields other than `name`, `url*` and `logoUrl` are translation keys. */
+export type Position = {
+  name: string;
+  role: string;
+  period: string;
+  length: string;
+  url: string;
+  urlText: string;
+  description: string;
+  logoUrl: string;
+  skills: SkillTag[];
+};

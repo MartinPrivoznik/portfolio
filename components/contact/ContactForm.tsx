@@ -25,9 +25,9 @@ export const ContactForm = (props: { lang: string }) => {
   };
 
   return (
-    <div className="flex flex-col items-center w-full max-w-[1000px] mt-8 px-10">
+    <div className="flex w-full max-w-wide flex-col items-center px-5 pt-2 md:px-10">
       {!showEmailSentView && (
-        <Reveal fullWidth>
+        <Reveal className="w-full">
           <ContactFormInputs
             loading={loading}
             errorSendingEmail={errorSendingEmail}

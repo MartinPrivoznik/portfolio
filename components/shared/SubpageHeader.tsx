@@ -1,119 +1,102 @@
 "use client";
 
+import { cn } from "@heroui/react";
 import Image from "next/image";
-import { motion, useAnimation } from "framer-motion";
-import { useRef } from "react";
+import { useState } from "react";
 import { HideOnScroll } from "../animations/HideOnScroll";
-import { subtitle } from "../primitives";
-import { RevealSlide } from "../animations/RevealSlide";
-import Link from "next/link";
+import { Reveal } from "../animations/Reveal";
+import { SlideIn } from "../animations/SlideIn";
 
-export const SubpageHeader = (props: {
+type SubpageHeaderProps = {
   heading: string;
-  postHeadingText?: string;
-  postHeadingClickAction?: () => void;
+  subheading: string;
   imgSrc: string;
   imgWidth: number;
   imgHeight: number;
-  subheading: string;
-  pngImg?: boolean;
-}) => {
-  const imgRef = useRef(null);
-  const mainControls = useAnimation();
+  /**
+   * The image is a transparent cut-out: text goes left on mobile and the image
+   * sits next to the text. Otherwise the image is a photo on the right edge,
+   * faded into the background.
+   */
+  cutout?: boolean;
+  /** Small link-like action after the heading, e.g. the CV "[.pdf]" joke. */
+  headingAction?: { label: string; onPress: () => void };
+};
 
-  const animateImage = () => {
-    mainControls.start("visible");
-  };
+/** Header band of a subpage: title, subtitle and an illustration. */
+export const SubpageHeader = ({
+  heading,
+  subheading,
+  imgSrc,
+  imgWidth,
+  imgHeight,
+  cutout = false,
+  headingAction,
+}: SubpageHeaderProps) => {
+  const [imageLoaded, setImageLoaded] = useState(false);
 
   return (
-    <>
-      <style jsx>{`
-        .img-grow {
-          content: "";
-          width: ${props.imgWidth}px;
-          height: ${props.imgHeight}px;
-          transition: right 1s;
-        }
-      `}</style>
-      <HideOnScroll>
-        <div className="w-full relative min-h-[280px] border-b border-zinc-700 overflow-hidden flex justify-start sm:justify-center items-center">
-          <div
-            className={
-              "sm:w-4/5 flex flex-col z-10" +
-              (props.pngImg
-                ? " w-2/3 pl-6 sm:pl-0 items-start sm:items-center"
-                : " w-full items-center")
-            }
-          >
-            <RevealSlide width="fit-content">
-              <h2 className="tracking-tight inline font-semibold text-3xl lg:text text-center">
-                {props.heading}
-                {props.postHeadingText && (
-                  <>
-                    {" "}
-                    <Link
-                      href="#"
-                      onClick={props.postHeadingClickAction}
-                      className="hidden md:inline-block text-primary hover:underline"
-                    >
-                      {props.postHeadingText}
-                    </Link>
-                  </>
-                )}
-              </h2>
-            </RevealSlide>
-            <RevealSlide width="fit-content">
-              <span
-                className={subtitle({
-                  class: "mt-2" + (props.pngImg ? "" : " text-center"),
-                })}
-              >
-                {props.subheading}
-              </span>
-            </RevealSlide>
-          </div>
-          <div className="w-0 sm:w-1/5"></div>
-          <motion.div
-            ref={imgRef}
-            variants={{
-              hidden: { opacity: 0, x: 75 },
-              visible: { opacity: 1, x: 0 },
-            }}
-            initial="hidden"
-            transition={{ duration: 0.5 }}
-            animate={mainControls}
-            className="h-full w-full absolute"
-          >
-            <div className="relative h-full w-full">
-              {!props.pngImg && (
-                <Image
-                  src={props.imgSrc}
-                  alt="Heading"
-                  className="block absolute h-full -right-[200px] bottom-0 md:right-0 subpage-hero-image"
-                  width={props.imgWidth}
-                  height={props.imgHeight}
-                  priority={true}
-                  onLoad={animateImage}
-                />
-              )}
-              {props.pngImg && (
-                <Image
-                  src={props.imgSrc}
-                  alt="Heading"
-                  className="block absolute h-full -right-[80px] sm:right-0 bottom-0 lg:right-[200px] xl:right-[270px] 2xl:right-[450px] subpage-hero-image"
-                  width={props.imgWidth}
-                  height={props.imgHeight}
-                  priority={true}
-                  onLoad={animateImage}
-                />
-              )}
-            </div>
-          </motion.div>
-          {!props.pngImg && (
-            <div className="absolute -right-[200px] bottom-0 md:right-0 block img-grow bg-gradient-to-l from-transparent to-white dark:to-black to-90%"></div>
+    <HideOnScroll variant="hero">
+      <div className="relative flex min-h-hero w-full items-center justify-start overflow-hidden border-b border-divider sm:justify-center">
+        <div
+          className={cn(
+            "z-10 flex flex-col gap-2 sm:w-4/5",
+            cutout
+              ? "w-2/3 items-start pl-6 sm:items-center sm:pl-0"
+              : "w-full items-center",
           )}
+        >
+          <Reveal slide>
+            <h1 className="type-page-title text-center">
+              {heading}
+              {headingAction && (
+                <button
+                  type="button"
+                  onClick={headingAction.onPress}
+                  className="ml-[0.25em] hidden text-primary hover:underline md:inline-block"
+                >
+                  {headingAction.label}
+                </button>
+              )}
+            </h1>
+          </Reveal>
+          <Reveal slide>
+            <p className={cn("type-section", !cutout && "text-center")}>
+              {subheading}
+            </p>
+          </Reveal>
         </div>
-      </HideOnScroll>
-    </>
+        <div className="w-0 sm:w-1/5" />
+        <SlideIn
+          from={75}
+          play={imageLoaded}
+          className="absolute h-full w-full"
+        >
+          <div className="relative h-full w-full">
+            <Image
+              src={imgSrc}
+              alt=""
+              width={imgWidth}
+              height={imgHeight}
+              priority
+              onLoad={() => setImageLoaded(true)}
+              className={cn(
+                "absolute bottom-0 block h-full transition-[right] duration-1000 max-md:max-h-full max-md:max-w-none",
+                cutout
+                  ? "-right-20 sm:right-0 lg:right-52 xl:right-72 2xl:right-[28rem]"
+                  : "-right-52 md:right-0",
+              )}
+            />
+          </div>
+        </SlideIn>
+        {!cutout && (
+          <div
+            className="absolute -right-52 bottom-0 block bg-gradient-to-l from-transparent to-background to-90% transition-[right] duration-1000 md:right-0"
+            style={{ width: imgWidth, height: imgHeight }}
+            aria-hidden="true"
+          />
+        )}
+      </div>
+    </HideOnScroll>
   );
 };

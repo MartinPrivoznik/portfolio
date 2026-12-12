@@ -1,48 +1,55 @@
-import { siteConfig } from "@/config/site";
-import { Divider, Image } from "@heroui/react";
-import { Reveal } from "../animations/Reveal";
-import { RevealSlide } from "../animations/RevealSlide";
-import { subtitle } from "../primitives";
+import { Divider, Image, cn } from "@heroui/react";
 import { useTranslation } from "@/app/i18n";
-import { AboutMeText } from "./AboutMeText";
+import { siteConfig } from "@/config/site";
 import { calculateMyAge } from "@/helpers/Calculator";
+import { formatAge } from "@/helpers/formatAge";
+import { Reveal } from "../animations/Reveal";
+import { SectionHeading } from "../ui/SectionHeading";
 
-export const AboutMeList = async (props: { lang: string }) => {
-  const { t } = await useTranslation(props.lang);
+/** About page topics, text and photo alternating sides. */
+export const AboutMeList = async ({ lang }: { lang: string }) => {
+  const { t } = await useTranslation(lang);
   const age = calculateMyAge();
 
   return (
-    <div className="flex flex-col items-center w-full max-w-[1200px] px-10">
-      {siteConfig.aboutSections.map((p, i) => (
-        <div className="min-h-[280px] w-full" key={i}>
-          <div
-            className={`flex flex-col w-full mb-4 mt-3 md:flex-row${
-              i % 2 == 1 ? " md:flex-row-reverse" : ""
-            }`}
-          >
-            <div className="w-full flex flex-col justify-center">
-              <RevealSlide width="fit-content">
-                <h3 className={subtitle({ class: "mt-2" })}>{t(p.name)}</h3>
-              </RevealSlide>
-              <AboutMeText
-                lang={props.lang}
-                desc={p.desc}
-                age={age}
-              ></AboutMeText>
-            </div>
+    <div className="flex w-full max-w-page flex-col items-center px-5 md:px-10">
+      {siteConfig.aboutSections.map((section, i) => {
+        const reversed = i % 2 === 1;
+        return (
+          <div className="min-h-hero w-full" key={section.name}>
             <div
-              className={`w-full mt-5 md:mt-0 flex justify-center ${
-                i % 2 == 1 ? "pr-5 md:justify-start" : "pl-5 md:justify-end"
-              }`}
+              className={cn(
+                "mb-4 mt-3 flex w-full flex-col md:flex-row",
+                reversed && "md:flex-row-reverse",
+              )}
             >
-              <Reveal>
-                <Image src={p.imgPath} alt={p.name} width={p.imgWidth} />
-              </Reveal>
+              <div className="flex w-full flex-col justify-center">
+                <SectionHeading align="start">{t(section.name)}</SectionHeading>
+                <Reveal>
+                  <p className="type-body">
+                    {formatAge(t(section.desc), age)}
+                  </p>
+                </Reveal>
+              </div>
+              <div
+                className={cn(
+                  "mt-5 flex w-full justify-center md:mt-0",
+                  reversed ? "pr-5 md:justify-start" : "pl-5 md:justify-end",
+                )}
+              >
+                <Reveal>
+                  <Image
+                    src={section.imgPath}
+                    alt={t(section.name)}
+                    width={section.imgWidth}
+                  />
+                </Reveal>
+              </div>
             </div>
+            <Divider />
           </div>
-          <Divider />
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 };

@@ -1,10 +1,8 @@
-import { Link, button as buttonStyles } from "@heroui/react";
+import { CtaLink } from "@/components/ui/CtaLink";
 import IInternationalizedPageParams from "@/models/IInternationalizedPageParams";
-import { buildUrl } from "@/helpers/UrlBuilder";
 import { useTranslation } from "../../i18n";
-import { subtitle } from "@/components/primitives";
 
-export default async function Home({
+export default async function NotFoundPage({
   params,
 }: {
   params: Promise<IInternationalizedPageParams>;
@@ -12,20 +10,11 @@ export default async function Home({
   const { lang } = await params;
   const { t } = await useTranslation(lang);
   return (
-    <section className="flex flex-col items-center justify-center h-[78vh]">
-      <h3 className={subtitle() + " text-center"}>{t("pageNotFound")}</h3>
-      <Link
-        href={buildUrl(lang, "/")}
-        className={
-          buttonStyles({
-            color: "primary",
-            radius: "full",
-            variant: "shadow",
-          }) + " mt-5"
-        }
-      >
+    <section className="container flex min-h-[78vh] flex-col items-center justify-center gap-5">
+      <h1 className="type-section text-center">{t("pageNotFound")}</h1>
+      <CtaLink lang={lang} href="/">
         {t("backToHomePage")}
-      </Link>
+      </CtaLink>
     </section>
   );
 }

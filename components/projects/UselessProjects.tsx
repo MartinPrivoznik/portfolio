@@ -1,11 +1,11 @@
 import { siteConfig } from "@/config/site";
-import { Divider, Link, Image } from "@heroui/react";
+import { Link, Image } from "@heroui/react";
 import { Reveal } from "../animations/Reveal";
 import { buildUrl } from "@/helpers/UrlBuilder";
 
 export const UselessProjects = (props: { lang: string }) => {
   return (
-    <div className="w-full flex justify-center mt-7 flex-wrap gap-10">
+    <div className="flex w-full flex-wrap justify-center gap-10 pt-2">
       {siteConfig.uselessProjects.map((p, i) => (
         <Reveal key={i}>
           <Link
@@ -14,7 +14,7 @@ export const UselessProjects = (props: { lang: string }) => {
           >
             <Image
               alt={p.url}
-              className="object-cover rounded-xl max-h-[270px]"
+              className="max-h-72 rounded-xl object-cover"
               src={p.imgPath}
               height={270}
             />

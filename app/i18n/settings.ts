@@ -1,18 +1,14 @@
 import { siteConfig } from "@/config/site";
 
 export const defaultNS = "globals";
-export const cookieName = "i18next";
+export const fallbackLng = siteConfig.defaultLocales;
 
-export function getOptions(
-  lng: string = siteConfig.defaultLocales,
-  ns: string = defaultNS
-) {
+export function getOptions(lng: string = fallbackLng) {
   return {
     supportedLngs: siteConfig.siteLocales,
-    fallbackLng: siteConfig.defaultLocales,
+    fallbackLng,
     lng,
-    fallbackNS: defaultNS,
     defaultNS,
-    ns,
+    ns: defaultNS,
   };
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Dispatch, SetStateAction, useState } from "react";
+import { Dispatch, SetStateAction } from "react";
 import { Button } from "@heroui/react";
 import { RealProjects } from "./RealProjects";
 import { UselessProjects } from "./UselessProjects";
@@ -12,15 +12,13 @@ export const ProjectList = (props: {
   setUselessProjects: Dispatch<SetStateAction<boolean>>;
   lang: string;
 }) => {
-  const { t } = useTranslation(props.lang);
+  const { t } = useTranslation();
   return (
-    <div className="container flex flex-col justify-center items-center w-full mt-5 mb-5">
+    <div className="flex w-full flex-col items-center gap-5">
       <Reveal>
         <Button
-          type="submit"
-          className="mt-3"
           color="primary"
-          onClick={() => props.setUselessProjects(!props.uselessProjects)}
+          onPress={() => props.setUselessProjects(!props.uselessProjects)}
         >
           {`${t("toggle")} ${
             props.uselessProjects ? t("useful") : t("useless")
