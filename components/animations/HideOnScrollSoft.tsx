@@ -8,13 +8,15 @@ export const HideOnScrollSoft = (props: {
   fullWidth?: boolean;
 }) => {
   const targetRef = useRef(null);
+  // Track the element's bottom edge, not its height, so tall sections
+  // stay visible until their end scrolls into the top part of the viewport.
   const { scrollYProgress } = useScroll({
     target: targetRef,
-    offset: ["start start", "end start"],
+    offset: ["end 0.35", "end start"],
   });
 
-  const opacity = useTransform(scrollYProgress, [0.4, 1], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0.4, 1], [1, 0.9]);
+  const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.95]);
 
   return (
     <motion.div
