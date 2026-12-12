@@ -91,7 +91,7 @@
   "4yr": "4 roky",
   "now": "nyní",
   "foxentryRole": "Team Lead a softwarový inženýr",
-  "foxentryDesc": "Ve Foxentry jsem vedl frontendový vývoj a zároveň se aktivně podílel na vývoji produktu. Aplikaci Foxentry používá na svých webech zhruba 1 300 klientů. Nastavil jsem moderní standardy pro Next.js, zavedl přísnější TypeScript konvence a refaktoroval staré řešení JavaScriptové knihovny do udržitelné podoby. S Tech Leadem a managementem jsem spolupracoval na technických rozhodnutích a vývojových procesech.",
+  "foxentryDesc": "Ve Foxentry jsem vedl frontendový vývoj a zároveň se aktivně podílel na vývoji produktu. Aplikaci Foxentry používá na svých webech zhruba 1 300 klientů. Nastavil jsem moderní standardy pro Next.js, zavedl přísnější TypeScript konvence a refaktoroval staré řešení JavaScriptové knihovny do udržitelné podoby. S Tech Leadem a managementem jsem spolupracoval na technických rozhodnutích a vývojových procesech.",
   "bootiqRole": "Team Lead a softwarový inženýr",
   "bootiqDesc": "Vedl jsem technickou realizaci klientských projektů a koordinoval tým, a to i po akvizici Valatronu skupinou BiQ a sloučení s BOOTIQ. Zodpovídal jsem za přepis z ASP.NET Pages na ASP.NET Core, zavedl CI/CD, navrhl MongoDB cache nad databází K2, která trojnásobně zrychlila čtení dat, a podpořil přechod na CQRS.",
   "valatronRole": "Full-stack softwarový inženýr",
@@ -165,5 +165,5 @@
   "dec2024tojul2026": "Prosinec 2024 - Červenec 2026",
   "1yr8mo": "1 rok 8 měsíců",
   "oictRole": "Senior Software Engineer",
-  "oictDesc": "V OICT vyvíjím novou verzi aplikace PID Lítačka, kterou denně používá zhruba 200 000 unikátních uživatelů. Naprogramoval jsem kompletní notifikační modul pro push notifikace a e-maily a podílím se na vývoji funkcí napříč celou aplikací."
+  "oictDesc": "V OICT vyvíjím novou verzi aplikace PID Lítačka, kterou denně používá zhruba 200 000 unikátních uživatelů. Naprogramoval jsem kompletní notifikační modul pro push notifikace a e-maily a podílím se na vývoji funkcí napříč celou aplikací."
 }

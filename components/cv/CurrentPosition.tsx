@@ -4,6 +4,7 @@ import { subtitle } from "../primitives";
 import { Reveal } from "../animations/Reveal";
 import { Link } from "@heroui/react";
 import { useTranslation } from "@/app/i18n";
+import { CompanyLogo } from "./CompanyLogo";
 
 export const CvCurrentPosition = async (props: { lang: string }) => {
   const { t } = await useTranslation(props.lang);
@@ -14,22 +15,34 @@ export const CvCurrentPosition = async (props: { lang: string }) => {
           {t("currentPositions")}
         </h3>
       </RevealSlide>
-      <div className="px-5 w-full">
+      <div className="w-full max-w-[600px] px-5 pt-6 pb-5 space-y-3">
         {siteConfig.currentPositions.map((s, i) => (
           <Reveal fullWidth key={i}>
-            <div className="w-full">
-              <div className="flex flex-col w-full px-5 pb-5">
-                <h4 className={subtitle({ class: "mt-2 mb-0" })}>
-                  {t(s.role)} {t("at")} {s.name}
-                </h4>
-                <span className="text-small text-default-500">
-                  {t(s.period)} - {t(s.length)}
-                </span>
-                <Link href={s.url} isExternal={!s.url.startsWith("/")}>
-                  {s.urlText}
-                </Link>
-                <p className="pt-2 text-justify">{t(s.description)}</p>
+            <div className="group rounded-xl p-5 bg-gradient-to-r from-default-50/40 to-default-100/40 border border-default-200/40 hover:border-primary/30 hover:shadow-sm transition-all duration-300">
+              <div className="flex items-center gap-4">
+                <CompanyLogo src={s.logoUrl} name={s.name} size="lg" />
+                <div className="flex flex-col min-w-0">
+                  <h4 className="text-lg font-semibold leading-snug">
+                    {t(s.role)}
+                  </h4>
+                  <span className="text-default-600">
+                    {s.name} ·{" "}
+                    <Link
+                      href={s.url}
+                      isExternal={!s.url.startsWith("/")}
+                      className="text-medium"
+                    >
+                      {s.urlText}
+                    </Link>
+                  </span>
+                  <span className="text-small text-default-500">
+                    {t(s.period)} - {t(s.length)}
+                  </span>
+                </div>
               </div>
+              <p className="pt-4 text-justify text-default-700">
+                {t(s.description)}
+              </p>
             </div>
           </Reveal>
         ))}
