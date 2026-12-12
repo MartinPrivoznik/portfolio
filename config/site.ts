@@ -233,6 +233,19 @@ export const siteConfig = {
       technologies: ["Next.JS", "TypeScript", "Tailwind", "Framer Motion"],
     },
     {
+      name: "foxentryAppName",
+      shortDescription: "foxentryAppShortDesc",
+      links: [
+        {
+          text: "app.foxentry.com",
+          url: "https://app.foxentry.com",
+          private: false,
+        },
+      ],
+      text: "foxentryAppText",
+      technologies: ["Next.JS", "React", "TypeScript", "JavaScript", "REST API"],
+    },
+    {
       name: "eshopCymedicaName",
       shortDescription: "eshopCymedicaShortDesc",
       links: [
