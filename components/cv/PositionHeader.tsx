@@ -13,7 +13,11 @@ type PositionHeaderProps = {
   layout?: "stacked" | "split";
 };
 
-/** Logo, role, company link and dates at the top of a CV position card. */
+/**
+ * Logo, role, company link and dates at the top of a CV position card. On
+ * phones the header drops what costs height or width: the dates of the current
+ * position and the logos of past ones.
+ */
 export const PositionHeader = async ({
   lang,
   position,
@@ -28,12 +32,16 @@ export const PositionHeader = async ({
     <div
       className={stacked ? "flex items-center gap-4" : "flex items-start gap-4"}
     >
-      <CompanyLogo src={position.logoUrl} size={stacked ? "lg" : "md"} />
+      <CompanyLogo
+        src={position.logoUrl}
+        size={stacked ? "lg" : "md"}
+        className={stacked ? undefined : "hidden sm:block"}
+      />
       {stacked ? (
         <div className="flex min-w-0 flex-col">
           <h3 className="type-card-title">{t(position.role)}</h3>
           {company}
-          <span className="type-meta">
+          <span className="type-meta hidden sm:block">
             {t(position.period)} - {t(position.length)}
           </span>
         </div>
@@ -44,7 +52,7 @@ export const PositionHeader = async ({
             {company}
           </div>
           <div className="type-meta flex shrink-0 flex-wrap gap-x-1 sm:flex-col sm:items-end">
-            <span className="whitespace-nowrap">{t(position.period)}</span>
+            <span className="sm:whitespace-nowrap">{t(position.period)}</span>
             <span className="sm:hidden" aria-hidden="true">
               ·
             </span>

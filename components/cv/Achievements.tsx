@@ -10,7 +10,7 @@ export const CvAchievements = async ({ lang }: { lang: string }) => {
   return (
     <div className="mx-auto flex w-full max-w-wide flex-col items-center">
       <SectionHeading>{t("achievements")}</SectionHeading>
-      <ul className="flex w-full flex-col gap-5 px-5 pt-4">
+      <ul className="flex w-full flex-col gap-5 pt-4 sm:px-5">
         {siteConfig.cv.achievements.map((achievement) => (
           <li key={achievement.name}>
             <Reveal className="w-full">

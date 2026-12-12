@@ -13,11 +13,11 @@ export const CvEmploymentHistory = async ({ lang }: { lang: string }) => {
   return (
     <div className="mx-auto flex w-full max-w-content flex-col items-center">
       <SectionHeading>{t("employmentHistory")}</SectionHeading>
-      <ol className="mt-6 w-full px-5">
+      <ol className="mt-6 w-full sm:px-5">
         {positions.map((position, i) => (
           <li
             key={position.name}
-            className="relative pb-8 pl-8 last:pb-2 sm:pl-10"
+            className="relative pb-6 pl-7 last:pb-2 sm:pb-8 sm:pl-10"
           >
             {/* timeline line centred under the 16px dot, stops at the last item */}
             {i < positions.length - 1 && (

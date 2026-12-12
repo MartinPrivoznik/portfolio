@@ -19,12 +19,13 @@ export const Techstack = async ({ lang }: { lang: string }) => {
   return (
     <div className="flex flex-col items-center w-full">
       <SectionHeading>{t("techstack")}</SectionHeading>
-      <Reveal>
-        <div className="w-full space-y-3 pt-6">
+      {/* Full width on phones; from `sm` the panel hugs its icons. */}
+      <Reveal className="w-full sm:w-auto">
+        <div className="w-full space-y-3 pt-4">
           {categories.map((category, i) => (
             <SurfaceCard
               key={i}
-              padding="sm"
+              padding="compact"
               className="gap-2 sm:flex-row sm:items-center sm:gap-3"
             >
               <h3 className="type-label min-w-32 sm:min-w-36">

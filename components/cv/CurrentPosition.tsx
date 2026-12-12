@@ -11,11 +11,15 @@ export const CvCurrentPosition = async ({ lang }: { lang: string }) => {
   return (
     <div className="flex h-full w-full flex-col items-center">
       <SectionHeading>{t("currentPositions")}</SectionHeading>
-      <div className="flex w-full max-w-narrow flex-1 flex-col gap-3 px-5 pt-6">
+      <div className="flex w-full max-w-narrow flex-1 flex-col gap-3 pt-4 sm:px-5">
         {siteConfig.currentPositions.map((position) => (
           <Reveal key={position.name} className="w-full flex-1">
             <SurfaceCard className="h-full">
-              <PositionHeader lang={lang} position={position} layout="stacked" />
+              <PositionHeader
+                lang={lang}
+                position={position}
+                layout="stacked"
+              />
               <p className="type-body pt-4">{t(position.description)}</p>
               <SkillChips skills={position.skills} className="mt-auto pt-5" />
             </SurfaceCard>

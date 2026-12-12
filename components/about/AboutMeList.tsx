@@ -11,7 +11,7 @@ export const AboutMeList = async ({ lang }: { lang: string }) => {
   const age = getAge();
 
   return (
-    <div className="flex w-full max-w-wide flex-col px-5">
+    <div className="flex w-full max-w-wide flex-col sm:px-5">
       {siteConfig.aboutSections.map((section, i) => (
         <div key={section.name}>
           {i > 0 && <Divider />}
@@ -24,7 +24,10 @@ export const AboutMeList = async ({ lang }: { lang: string }) => {
             <div className="flex w-full flex-1 flex-col">
               <SectionHeading align="start">{t(section.name)}</SectionHeading>
               <Reveal>
-                <p className="type-body">{t(section.desc, { age })}</p>
+                {/* Justified on phones, where the narrow column makes a ragged edge stand out; hyphens keep the gaps even. */}
+                <p className="type-body hyphens-auto text-justify md:hyphens-manual md:text-left">
+                  {t(section.desc, { age })}
+                </p>
               </Reveal>
             </div>
             <div className="flex shrink-0 justify-center md:w-2/5">

@@ -28,7 +28,7 @@
     @apply text-lg text-default-600 lg:text-xl;
   }
   .type-card-title {
-    @apply text-lg font-semibold leading-snug;
+    @apply text-base font-semibold leading-snug sm:text-lg;
   }
   .type-body {
     @apply leading-relaxed text-default-700;

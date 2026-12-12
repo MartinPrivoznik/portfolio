@@ -10,7 +10,7 @@ export const CvCommunication = async ({ lang }: { lang: string }) => {
   return (
     <div className="mx-auto flex w-full max-w-narrow flex-col items-center">
       <SectionHeading>{t("communication")}</SectionHeading>
-      <div className="flex w-full flex-col gap-3 px-5 pt-4">
+      <div className="flex w-full flex-col gap-3 pt-4 sm:px-5">
         {siteConfig.cv.communicationSkills.map((skill) => (
           <Reveal key={skill.name} className="w-full">
             <Progress
