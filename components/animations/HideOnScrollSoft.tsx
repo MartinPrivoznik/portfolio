@@ -22,7 +22,7 @@ export const HideOnScrollSoft = (props: {
       style={{ opacity }}
       ref={targetRef}
     >
-      <motion.div style={{ scale }}>{props.children}</motion.div>
+      <motion.div className="h-full" style={{ scale }}>{props.children}</motion.div>
     </motion.div>
   );
 };
