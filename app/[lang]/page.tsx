@@ -33,6 +33,7 @@ export default async function HomePage({ params }: LocaleParams) {
           lang={lang}
           title={t("experienceRoadmap")}
           positions={siteConfig.experiences}
+          columns={2}
         />
         <Divider />
         <Studies title={t("mapOfStudies")} lang={lang} />

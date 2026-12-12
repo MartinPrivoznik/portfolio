@@ -20,9 +20,15 @@ const config: Config = {
     "./node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
+    // `xs` added before the defaults (not via `extend`), so it keeps its
+    // place at the start of the min-width cascade.
+    screens: { xs: "360px", ...defaultTheme.screens },
     container: {
       center: true,
       padding: { DEFAULT: "1rem", sm: "1.5rem" },
+      // Stops growing at the shell width (72rem), so wide screens get margins
+      // instead of ever longer lines.
+      screens: { sm: "640px", md: "768px", lg: "1024px", xl: "1152px" },
     },
     extend: {
       colors: {
@@ -34,12 +40,10 @@ const config: Config = {
       // Content widths by role, from narrowest to widest.
       maxWidth: {
         "card-sm": "19rem", // study cards
-        card: "25rem", // home position cards
         narrow: "37.5rem", // single-column CV blocks, confirmation views
         content: "56rem", // timeline, project list
         wide: "62.5rem", // two-column blocks, forms
-        page: "75rem", // full-width sections
-        shell: "80rem", // navbar and page header band; HeroUI Navbar maxWidth="xl"
+        shell: "72rem", // navbar, page header band and the `container` cap
       },
       objectPosition: {
         // Cropped portrait photo: keeps the upper part (the face) and the right side.

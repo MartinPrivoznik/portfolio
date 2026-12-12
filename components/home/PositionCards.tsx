@@ -3,6 +3,7 @@ import {
   CardBody,
   CardFooter,
   CardHeader,
+  cn,
   Divider,
   Image,
 } from "@heroui/react";
@@ -17,22 +18,40 @@ type PositionCardsProps = {
   lang: string;
   title: string;
   positions: Position[];
+  /**
+   * - `1`: a single column filling its container, e.g. half of a row.
+   * - `2`: two cards per row from `lg`; an odd last card is centred.
+   */
+  columns?: 1 | 2;
 };
 
-/** Home page overview of positions as a wrapping row of cards. */
+/** Home page overview of positions as a grid of cards. */
 export const PositionCards = async ({
   lang,
   title,
   positions,
+  columns = 1,
 }: PositionCardsProps) => {
   const { t } = await getTranslation(lang);
   return (
     <div className="flex w-full flex-col items-center">
       <SectionHeading>{title}</SectionHeading>
-      <div className="flex flex-wrap justify-center gap-5 pt-4">
+      <div
+        className={cn(
+          "grid w-full gap-5 pt-4",
+          // Four tracks with cards spanning two, so a lone last card can start
+          // in the second track and sit exactly in the middle.
+          columns === 2 && "max-w-wide lg:grid-cols-4",
+        )}
+      >
         {positions.map((position) => (
-          <Reveal key={position.name}>
-            <Card className="h-full max-w-card border-1 border-divider dark:border-0">
+          <Reveal
+            key={position.name}
+            className={cn(
+              columns === 2 && "lg:col-span-2 lg:last:odd:col-start-2",
+            )}
+          >
+            <Card className="h-full border-1 border-divider dark:border-0">
               <CardHeader className="flex gap-3">
                 <Image
                   alt=""

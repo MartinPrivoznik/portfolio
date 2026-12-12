@@ -36,6 +36,16 @@ export const Navbar = ({ lang }: { lang: string }) => {
     setIsMenuOpen(false);
   }
 
+  // The joke locales have long labels ("I am Groot" ×5) that do not fit next
+  // to the brand on a tablet, so their link row waits for `lg`.
+  const labelsLength = [
+    siteConfig.name,
+    ...siteConfig.navItems.map((i) => i.label),
+  ]
+    .map((key) => t(key).length)
+    .reduce((sum, length) => sum + length, 0);
+  const longLabels = labelsLength > 50;
+
   const isActive = (href: string) =>
     normalize(pathname) === normalize(buildUrl(lang, href));
 
@@ -59,40 +69,61 @@ export const Navbar = ({ lang }: { lang: string }) => {
     <HeroUINavbar
       isMenuOpen={isMenuOpen}
       onMenuOpenChange={setIsMenuOpen}
-      maxWidth="xl"
+      maxWidth="full"
+      classNames={{ wrapper: "max-w-shell" }}
       position="sticky"
     >
-      <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
-        <NavbarBrand as="li" className="max-w-fit">
+      {/*
+        Below the breakpoint the links and social icons move into the
+        hamburger menu.
+      */}
+      <NavbarContent className="basis-full" justify="start">
+        {/* The name is never cut: on the narrowest phones it wraps instead. */}
+        <NavbarBrand
+          as="li"
+          className="min-w-0 grow-0 basis-auto whitespace-normal"
+        >
           <NextLink
-            className="flex items-center gap-2 font-bold"
+            className="flex items-center gap-2 font-bold leading-tight"
             href={buildUrl(lang, "/")}
           >
-            <Logo />
+            {/* On the narrowest phones the name gets the room. */}
+            <Logo className="hidden shrink-0 xs:block" />
             {t(siteConfig.name)}
           </NextLink>
         </NavbarBrand>
-        <ul className="ml-0 hidden gap-4 sm:flex md:ml-5">
+        <ul
+          className={cn(
+            "hidden gap-4 md:ml-5",
+            longLabels ? "lg:flex" : "md:flex",
+          )}
+        >
           {siteConfig.navItems.map((item) => (
             <NavbarItem key={item.href}>
-              {navLink(item.href, item.label, "text-medium")}
+              {navLink(item.href, item.label, "whitespace-nowrap text-medium")}
             </NavbarItem>
           ))}
         </ul>
       </NavbarContent>
 
-      <NavbarContent className="hidden basis-1/5 sm:flex sm:basis-full" justify="end">
-        <NavbarItem className="flex items-center gap-3">
+      {/* HeroUI lets the end content grow to half the bar; size it to its icons instead. */}
+      <NavbarContent
+        className="shrink-0 gap-3 data-[justify=end]:grow-0 data-[justify=end]:basis-auto"
+        justify="end"
+      >
+        <NavbarItem
+          className={cn("hidden", longLabels ? "lg:flex" : "md:flex")}
+        >
           <SocialLinks />
+        </NavbarItem>
+        <NavbarItem className="flex items-center gap-3">
           <LanguageSwitch lang={lang} />
           <ThemeSwitch />
         </NavbarItem>
-      </NavbarContent>
-
-      <NavbarContent className="basis-1 pl-4 sm:hidden" justify="end">
-        <LanguageSwitch lang={lang} />
-        <ThemeSwitch />
-        <NavbarMenuToggle aria-label={t("openMenu")} />
+        <NavbarMenuToggle
+          aria-label={t("openMenu")}
+          className={cn("ml-1", longLabels ? "lg:hidden" : "md:hidden")}
+        />
       </NavbarContent>
 
       <NavbarMenu>

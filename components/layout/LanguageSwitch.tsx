@@ -31,7 +31,11 @@ export const LanguageSwitch = ({ lang }: { lang: string }) => {
   return (
     <Dropdown>
       <DropdownTrigger>
-        <button type="button" aria-label={t("languages")} className="flex">
+        <button
+          type="button"
+          aria-label={t("languages")}
+          className="flex shrink-0"
+        >
           <Image
             width={24}
             height={16}
