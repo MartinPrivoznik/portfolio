@@ -54,7 +54,7 @@ export const CvPageHeading = () => {
                   className="aspect-video w-full"
                   src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1"
                   title="Rick Astley - Never Gonna Give You Up (Official Music Video)"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 ></iframe>
               </ModalBody>
               <ModalFooter>

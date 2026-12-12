@@ -1,3 +1,4 @@
+import { Divider } from "@heroui/react";
 import { getTranslation } from "@/app/i18n";
 import { AboutMeList } from "@/components/about/AboutMeList";
 import { SubpageHeader } from "@/components/shared/SubpageHeader";
@@ -29,6 +30,7 @@ export default async function AboutPage({ params }: LocaleParams) {
       />
       <PageSection>
         <AboutMeList lang={lang} />
+        <Divider />
         <CtaGroup
           lang={lang}
           heading={t("contactSubheading")}

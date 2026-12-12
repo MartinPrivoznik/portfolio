@@ -54,14 +54,16 @@ const config: Config = {
           colors: {
             primary: {
               DEFAULT: "#b249f8",
-              foreground: "#000000",
+              // White reads cleaner than black on the purple buttons and chips.
+              foreground: "#ffffff",
             },
           },
         },
         light: {
           colors: {
             primary: {
-              DEFAULT: "#00d2ff",
+              // Darker shade of the dark-theme purple, readable on white.
+              DEFAULT: "#9333ea",
               foreground: "#ffffff",
             },
           },

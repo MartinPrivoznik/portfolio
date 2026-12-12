@@ -39,8 +39,10 @@ export const RunningButton = ({
   return (
     <Button
       type="submit"
-      className={cn("mt-3 !transition-all md:mt-0", ranLeft && "md:mr-[50%]")}
+      className={cn("font-semibold !transition-all", ranLeft && "md:mr-[50%]")}
       color="primary"
+      variant="shadow"
+      radius="full"
       isDisabled={loading}
       onMouseEnter={handleMouseEnter}
     >

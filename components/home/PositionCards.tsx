@@ -41,7 +41,7 @@ export const PositionCards = async ({
                   width={40}
                 />
                 <div className="flex flex-col">
-                  <h3 className="text-medium">
+                  <h3 className="type-card-title">
                     {t("positionAt", {
                       role: t(position.role),
                       company: position.name,
@@ -52,13 +52,13 @@ export const PositionCards = async ({
               </CardHeader>
               <Divider />
               <CardBody className="h-full gap-5">
-                <p>{t(position.description)}</p>
+                <p className="type-body">{t(position.description)}</p>
                 <SkillChips skills={position.skills} className="mt-auto" />
               </CardBody>
               <Divider />
               <CardFooter>
-                <p>
-                  {t(position.period)} - {t(position.length)}
+                <p className="type-meta">
+                  {t(position.period)} · {t(position.length)}
                 </p>
               </CardFooter>
             </Card>

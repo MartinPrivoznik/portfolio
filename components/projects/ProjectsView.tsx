@@ -34,7 +34,13 @@ export const ProjectsView = ({
       />
       <PageSection>
         <Reveal>
-          <Button color="primary" onPress={() => setShowUseless(!showUseless)}>
+          <Button
+            color="primary"
+            variant="flat"
+            radius="full"
+            className="font-semibold"
+            onPress={() => setShowUseless(!showUseless)}
+          >
             {t(showUseless ? "showUsefulProjects" : "showUselessProjects")}
           </Button>
         </Reveal>

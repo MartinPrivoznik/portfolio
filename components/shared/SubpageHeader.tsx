@@ -40,9 +40,9 @@ export const SubpageHeader = ({
       <div className="relative flex min-h-hero w-full items-center justify-start overflow-hidden border-b border-divider sm:justify-center">
         <div
           className={cn(
-            "z-10 flex flex-col gap-2 sm:w-4/5",
+            "z-10 flex flex-col gap-2 px-6 sm:w-4/5",
             cutout
-              ? "w-2/3 items-start pl-6 sm:items-center sm:pl-0"
+              ? "w-2/3 items-start pr-0 sm:items-center sm:px-0"
               : "w-full items-center",
           )}
         >

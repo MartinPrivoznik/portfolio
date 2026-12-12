@@ -15,7 +15,13 @@ export const EmailSentView = ({ onSendAnother }: { onSendAnother: () => void }) 
             {t("messageSentAlert1")} <br />
             {t("messageSentAlert2")}
           </h2>
-          <Button color="primary" onPress={onSendAnother}>
+          <Button
+            color="primary"
+            variant="shadow"
+            radius="full"
+            className="font-semibold"
+            onPress={onSendAnother}
+          >
             {t("sendNextEmail")}
           </Button>
         </div>

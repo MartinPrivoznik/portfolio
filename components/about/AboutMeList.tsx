@@ -11,44 +11,35 @@ export const AboutMeList = async ({ lang }: { lang: string }) => {
   const age = getAge();
 
   return (
-    <div className="flex w-full max-w-page flex-col items-center px-5 md:px-10">
-      {siteConfig.aboutSections.map((section, i) => {
-        const reversed = i % 2 === 1;
-        return (
-          <div className="min-h-hero w-full" key={section.name}>
-            <div
-              className={cn(
-                "mb-4 mt-3 flex w-full flex-col md:flex-row",
-                reversed && "md:flex-row-reverse",
-              )}
-            >
-              <div className="flex w-full flex-col justify-center">
-                <SectionHeading align="start">{t(section.name)}</SectionHeading>
-                <Reveal>
-                  <p className="type-body">
-                    {t(section.desc, { age })}
-                  </p>
-                </Reveal>
-              </div>
-              <div
-                className={cn(
-                  "mt-5 flex w-full justify-center md:mt-0",
-                  reversed ? "pr-5 md:justify-start" : "pl-5 md:justify-end",
-                )}
-              >
-                <Reveal>
-                  <Image
-                    src={section.imgPath}
-                    alt={t(section.name)}
-                    width={section.imgWidth}
-                  />
-                </Reveal>
-              </div>
+    <div className="flex w-full max-w-wide flex-col px-5">
+      {siteConfig.aboutSections.map((section, i) => (
+        <div key={section.name}>
+          {i > 0 && <Divider />}
+          <div
+            className={cn(
+              "flex flex-col items-center gap-6 py-8 md:flex-row md:gap-12",
+              i % 2 === 1 && "md:flex-row-reverse",
+            )}
+          >
+            <div className="flex w-full flex-1 flex-col">
+              <SectionHeading align="start">{t(section.name)}</SectionHeading>
+              <Reveal>
+                <p className="type-body">{t(section.desc, { age })}</p>
+              </Reveal>
             </div>
-            <Divider />
+            <div className="flex shrink-0 justify-center md:w-2/5">
+              <Reveal>
+                <Image
+                  src={section.imgPath}
+                  alt={t(section.name)}
+                  width={section.imgWidth}
+                  className="max-h-80 object-cover"
+                />
+              </Reveal>
+            </div>
           </div>
-        );
-      })}
+        </div>
+      ))}
     </div>
   );
 };

@@ -14,10 +14,10 @@ export const CvEducation = async ({ lang }: { lang: string }) => {
           <li key={study.name}>
             <Reveal className="w-full">
               <h3 className="type-card-title">
-                {t(study.name)} - {t(study.field)}
+                {t(study.name)} · {t(study.field)}
               </h3>
               <span className="type-meta">
-                {t(study.period)} - {t(study.status)}
+                {t(study.period)} · {t(study.status)}
               </span>
               <Link href={study.url} isExternal className="w-fit">
                 {study.urlText}

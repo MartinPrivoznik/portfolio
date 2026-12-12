@@ -1,34 +1,34 @@
-import { Card, CardBody, CardHeader, Image } from "@heroui/react";
+import { Card, CardBody, Image } from "@heroui/react";
 import { getTranslation } from "@/app/i18n";
 import { siteConfig } from "@/config/site";
 import { Reveal } from "../animations/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
-/** Home page overview of schools as a row of cards with their logos. */
+/** Home page overview of schools: logo on top, field of study and dates below. */
 export const Studies = async ({ lang, title }: { lang: string; title: string }) => {
   const { t } = await getTranslation(lang);
   return (
     <div className="flex w-full flex-col items-center">
       <SectionHeading>{title}</SectionHeading>
-      <div className="flex flex-wrap justify-center gap-5 pt-4">
+      <div className="grid w-full max-w-wide gap-5 pt-4 md:grid-cols-3">
         {siteConfig.studies.map((study) => (
           <Reveal key={study.name}>
-            <Card className="h-full max-w-card-sm border-1 border-divider dark:border-0">
-              <CardHeader className="flex-col items-start px-4 pb-0 pt-2">
-                <span className="text-tiny font-bold uppercase">
-                  {t(study.name)}
-                </span>
-                <span className="type-meta">{t(study.period)}</span>
-                <span className="type-meta">{t(study.status)}</span>
-                <h3 className="text-medium font-bold">{t(study.field)}</h3>
-              </CardHeader>
-              <CardBody className="flex items-center justify-center overflow-visible py-2">
-                <Image
-                  alt={t(study.name)}
-                  className="rounded-xl object-cover"
-                  src={study.logoUrl}
-                  width={270}
-                />
+            <Card className="h-full border-1 border-divider dark:border-0">
+              <CardBody className="gap-4 p-3">
+                {/* logos are on white, so the panel keeps them framed in dark mode too */}
+                <div className="flex h-24 items-center justify-center rounded-large bg-white px-4">
+                  <Image
+                    removeWrapper
+                    alt={t(study.name)}
+                    src={study.logoUrl}
+                    className="max-h-20 w-full rounded-none object-contain"
+                  />
+                </div>
+                <div className="flex flex-col gap-1 px-1 pb-1">
+                  <h3 className="font-semibold leading-snug">{t(study.field)}</h3>
+                  <p className="type-meta">{t(study.status)}</p>
+                  <p className="type-meta">{t(study.period)}</p>
+                </div>
               </CardBody>
             </Card>
           </Reveal>

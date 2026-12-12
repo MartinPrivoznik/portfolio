@@ -42,7 +42,7 @@ export const ContactFormInputs = ({
       {(props) => {
         return (
           <Form>
-            <div className="flex flex-col sm:flex-row w-full gap-5">
+            <div className="flex w-full flex-col gap-3 sm:flex-row">
               <Input
                 type="text"
                 variant="bordered"
@@ -100,15 +100,35 @@ export const ContactFormInputs = ({
               isReadOnly={loading}
               isRequired
             />
-            <div className="flex flex-col md:flex-row w-full mt-4">
-              <div className="w-full md:w-2/3">
+            <div className="mt-4 flex w-full flex-col gap-4 md:flex-row md:items-start">
+              <div className="flex flex-col items-center gap-2 md:w-2/3 md:items-start">
+                <Turnstile
+                  siteKey={
+                    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
+                    TURNSTILE_TEST_SITE_KEY
+                  }
+                  onSuccess={(token) => {
+                    props.setFieldValue("captchaToken", token);
+                  }}
+                  onError={() => {
+                    props.setFieldValue("captchaToken", "");
+                  }}
+                  onExpire={() => {
+                    props.setFieldValue("captchaToken", "");
+                  }}
+                />
+                {props.errors.captchaToken && props.touched.captchaToken && (
+                  <p className="text-small text-danger">
+                    {props.errors.captchaToken}
+                  </p>
+                )}
                 {errorSendingEmail && (
                   <p className="text-small text-danger">
                     {t("contactFormSubmissionError")}
                   </p>
                 )}
               </div>
-              <div className="w-full md:w-1/3 flex items-center justify-end">
+              <div className="flex w-full items-center justify-center md:w-1/3 md:justify-end">
                 <RunningButton
                   validationSchema={validationSchema}
                   formData={props.values}
@@ -116,28 +136,6 @@ export const ContactFormInputs = ({
                   text={t("sendEmail")}
                 />
               </div>
-            </div>
-            <div className="mt-4 flex flex-col items-center justify-center">
-              <Turnstile
-                siteKey={
-                  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
-                  TURNSTILE_TEST_SITE_KEY
-                }
-                onSuccess={(token) => {
-                  props.setFieldValue("captchaToken", token);
-                }}
-                onError={() => {
-                  props.setFieldValue("captchaToken", "");
-                }}
-                onExpire={() => {
-                  props.setFieldValue("captchaToken", "");
-                }}
-              />
-              {props.errors.captchaToken && props.touched.captchaToken && (
-                <p className="mt-1 text-small text-danger">
-                  {props.errors.captchaToken}
-                </p>
-              )}
             </div>
           </Form>
         );
