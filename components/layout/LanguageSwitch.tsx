@@ -7,15 +7,18 @@ import {
   DropdownTrigger,
 } from "@heroui/react";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useTranslation } from "@/app/i18n/client";
 import { siteConfig } from "@/config/site";
 import { switchLocale } from "@/helpers/url";
 
-/** Flag dropdown that opens the current page in another language. */
+/**
+ * Flag dropdown that opens the current page in another language.
+ * The locale is the root layout's param, so switching it is a full page load:
+ * it updates `<html lang>` and avoids re-mounting the providers on the client.
+ */
 export const LanguageSwitch = ({ lang }: { lang: string }) => {
   const { t } = useTranslation();
-  const router = useRouter();
   const pathname = usePathname();
 
   const active =
@@ -42,7 +45,9 @@ export const LanguageSwitch = ({ lang }: { lang: string }) => {
         {(locale) => (
           <DropdownItem
             key={locale.name}
-            onPress={() => router.push(switchLocale(pathname, locale.name))}
+            onPress={() =>
+              window.location.assign(switchLocale(pathname, locale.name))
+            }
             startContent={
               <Image
                 width={24}

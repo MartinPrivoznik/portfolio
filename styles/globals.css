@@ -15,7 +15,7 @@
    * class with `text-<size>` or `font-<weight>` on the same element.
    */
   .type-display {
-    @apply text-4xl font-semibold tracking-tight xl:text-6xl;
+    @apply text-4xl font-semibold leading-tight tracking-tight xl:text-6xl xl:leading-tight;
   }
   .type-page-title {
     @apply text-3xl font-semibold tracking-tight lg:text-4xl;
