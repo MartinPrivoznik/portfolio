@@ -39,7 +39,7 @@ export const CvAchievements = async ({ lang }: { lang: string }) => {
                 className="mx-auto mt-5 aspect-video w-full max-w-xl"
                 src={achievement.videoEmbedLink}
                 title={t(achievement.name)}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               />
             </Reveal>
           </li>
