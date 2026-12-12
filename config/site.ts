@@ -83,10 +83,31 @@ export const siteConfig = {
   },
   currentPositions: [
     {
-      name: "Foxentry",
-      period: "dec2024",
-      role: "foxentryRole",
+      name: "OICT",
+      period: "aug2026",
+      role: "oictRole",
       length: "now",
+      urlText: "oict.cz",
+      url: "https://oict.cz/",
+      description: "oictDesc",
+      logoUrl: "/images/companies/oict.png",
+      skills: [
+        { text: "C#", importance: "primary" },
+        { text: "ASP.NET Core", importance: "primary" },
+        { text: "PostgreSQL", importance: "default" },
+        { text: "Redis", importance: "default" },
+        { text: "Kubernetes", importance: "default" },
+        { text: "ArgoCD", importance: "default" },
+        { text: "CI/CD", importance: "default" },
+      ],
+    },
+  ],
+  experiences: [
+    {
+      name: "Foxentry",
+      period: "dec2024tojul2026",
+      role: "foxentryRole",
+      length: "1yr8mo",
       urlText: "foxentry.com",
       url: "https://foxentry.com/",
       description: "foxentryDesc",
@@ -98,8 +119,6 @@ export const siteConfig = {
         { text: "Node.js", importance: "default" },
       ],
     },
-  ],
-  experiences: [
     {
       name: "BOOTIQ",
       period: "apr2022todec2024",
@@ -113,7 +132,6 @@ export const siteConfig = {
         { text: "C#", importance: "primary" },
         { text: "ASP.NET Core", importance: "primary" },
         { text: "MongoDB", importance: "default" },
-        { text: "CQRS", importance: "default" },
         { text: "CI/CD", importance: "default" },
         { text: "Architecture", importance: "default" },
         { text: "Leadership", importance: "default" },

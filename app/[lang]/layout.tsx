@@ -102,7 +102,7 @@ export default async function RootLayout({
     jobTitle: t("softwareEngineer"),
     worksFor: {
       "@type": "Organization",
-      name: "Foxentry",
+      name: "Operátor ICT",
     },
     alumniOf: {
       "@type": "CollegeOrUniversity",
