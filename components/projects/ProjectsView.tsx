@@ -35,7 +35,6 @@ export const ProjectsView = ({
       <PageSection>
         <Reveal>
           <Button
-            color="primary"
             variant="flat"
             radius="full"
             className="font-semibold"

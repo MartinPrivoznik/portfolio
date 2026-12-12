@@ -45,7 +45,7 @@ export const RealProjects = async ({ lang }: { lang: string }) => {
               <ul className="flex flex-wrap gap-2 pt-4">
                 {project.technologies.map((technology) => (
                   <li key={technology}>
-                    <Chip size="sm" variant="flat" color="primary">
+                    <Chip size="sm" variant="flat">
                       {technology}
                     </Chip>
                   </li>

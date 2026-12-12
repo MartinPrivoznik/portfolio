@@ -53,6 +53,19 @@ const config: Config = {
         dark: {
           colors: {
             primary: {
+              // Full purple scale: flat and bordered variants use the shades
+              // (e.g. primary-600), which would otherwise fall back to blue.
+              // Dark themes run from dark (50) to light (900).
+              50: "#3b0764",
+              100: "#581c87",
+              200: "#6b21a8",
+              300: "#7e22ce",
+              400: "#9333ea",
+              500: "#a855f7",
+              600: "#c084fc",
+              700: "#d8b4fe",
+              800: "#e9d5ff",
+              900: "#f3e8ff",
               DEFAULT: "#b249f8",
               // White reads cleaner than black on the purple buttons and chips.
               foreground: "#ffffff",
@@ -62,6 +75,16 @@ const config: Config = {
         light: {
           colors: {
             primary: {
+              50: "#faf5ff",
+              100: "#f3e8ff",
+              200: "#e9d5ff",
+              300: "#d8b4fe",
+              400: "#c084fc",
+              500: "#a855f7",
+              600: "#9333ea",
+              700: "#7e22ce",
+              800: "#6b21a8",
+              900: "#581c87",
               // Darker shade of the dark-theme purple, readable on white.
               DEFAULT: "#9333ea",
               foreground: "#ffffff",

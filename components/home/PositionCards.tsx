@@ -52,7 +52,7 @@ export const PositionCards = async ({
               </CardHeader>
               <Divider />
               <CardBody className="h-full gap-5">
-                <p className="type-body">{t(position.description)}</p>
+                <p>{t(position.description)}</p>
                 <SkillChips skills={position.skills} className="mt-auto" />
               </CardBody>
               <Divider />
